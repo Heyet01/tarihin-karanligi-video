@@ -75,6 +75,25 @@ jobs:
 
       - id: deploy
         if: steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # GitHub bazen yayinlamada gecici hata veriyor: bekleyip tekrar dene
+      - name: Yayin tekrar denemesi icin bekle
+        if: steps.guard.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy2
+        if: steps.guard.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Yayin son deneme icin bekle
+        if: steps.guard.outputs.skip != 'true' && steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 90
+
+      - id: deploy3
+        if: steps.guard.outputs.skip != 'true' && steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: Make'e haber ver (yayinla)

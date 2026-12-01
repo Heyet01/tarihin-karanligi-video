@@ -5,7 +5,16 @@ on:
     # Asil baslatici zamanlayici.yml (12:00 ve 19:00). Bunlar sadece yedek:
     - cron: "37 9-11 * * *"      # ogle yedegi: 12:37-14:37 Turkiye
     - cron: "37 16-18 * * *"     # aksam yedegi: 19:37-21:37 Turkiye
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Istege bagli konu (Arastirma muduru icin). Bos = normal secim"
+        required: false
+        default: ""
+      category:
+        description: "Konunun kategorisi"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -62,6 +71,8 @@ jobs:
           HORDE_API_KEY: ${{ secrets.HORDE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STYLE_V2: "1"
+          TOPIC: ${{ github.event.inputs.topic }}
+          CATEGORY: ${{ github.event.inputs.category }}
         # voicefix: Microsoft sesi engellenirse bedava Piper sesiyle devam eder
         run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
 

@@ -5,3 +5,4 @@
 # (değişiklikten önceki 7 gün ile sonraki 7 gün karşılaştırılır).
 2026-11-23 | Konu havuzu yenilendi: ünlü isimler ve somut olaylar (60 konu) | topics.txt | Instagram izlenme ve ilk 3 sn oranı artar | 
 2026-12-02 | Müdür konu havuzuna 8 konu ekledi; haftanın videosu sistemi başladı | topics.txt | Haftanın videosu ortalamanın üstünde izlenir | 
+2026-12-02 | Ses: yabancı isim okunuş sözlüğü, 7.000/1,5 sayıları, MÖ/ABD/km kısaltmaları (sadece ses, yazı aynı) | voicefix.py | Yabancı isimli videolarda ortalama izlenme süresi artar | 

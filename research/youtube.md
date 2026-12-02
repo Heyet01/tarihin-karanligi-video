@@ -1,5 +1,5 @@
 # YouTube Araştırması — 2026-12-02
-Kaynak: YouTube API (son 16 video, 2 Ara 09:35 UTC), stats_history.json, insights.txt (16 Kas), web.
+Kaynak: YouTube API (son 16 video, 2 Ara 09:37 UTC), stats_history.json, insights.txt (16 Kas), web.
 
 ## Kanal durumu
 - Haftalık izlenme düşüyor: 4.149 (16 Kas) → 2.312 (23 Kas) → 985 (30 Kas). Abone 79 → 77.

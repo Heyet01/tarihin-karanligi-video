@@ -66,6 +66,34 @@ def fix_numbers(text):
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
+# ---- Voice-only fixes (Ses Direktörü önerisi, 2026-12-02): subtitles keep the correct spelling ----
+PRON = {  # foreign name -> how the Turkish voice should read it
+    "Shackleton": "Şekıltın", "Endurance": "Endürıns", "Machu Picchu": "Maçu Pikçu",
+    "Leonardo da Vinci": "Leonardo da Vinçi", "da Vinci": "da Vinçi", "Herculaneum": "Herkulanyum",
+    "Moctezuma": "Moktesuma", "Cooper": "Kupır", "L'Anse aux Meadows": "Lans o Medovs",
+    "Codex Gigas": "Kodeks Gigas", "Codex": "Kodeks", "Arthur": "Artur", "Lusitania": "Lusitanya",
+    "Dyatlov": "Dyatlof", "Rasputin": "Rasputin", "Tutankhamun": "Tutankamon",
+    "Titanic": "Titanik", "Mary Celeste": "Meri Selest", "Roanoke": "Roanok",
+}
+_ABBR2 = [(r"\bD\.\s?B\.", "Di Bi"), (r"\bMÖ\b", "milattan önce"), (r"\bMS\b", "milattan sonra"),
+          (r"\bABD\b", "Amerika Birleşik Devletleri"), (r"\bSSCB\b", "Sovyetler Birliği"),
+          (r"\bNASA\b", "Nasa"), (r"\bUNESCO\b", "Unesko"), (r"(\d)\s?km\b", r"\1 kilometre"),
+          (r"(\d)\s?kg\b", r"\1 kilogram"), (r"(\d)\s?m\b", r"\1 metre")]
+
+
+def voice_prep(text):
+    s = str(text)
+    for a, b in sorted(PRON.items(), key=lambda kv: -len(kv[0])):
+        s = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", b, s, flags=re.IGNORECASE)
+    for pat, rep in _ABBR2:
+        s = re.sub(pat, rep, s)
+    # 7.000 / 1.600 / 12.500.000 -> plain number (thousands dots)
+    s = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b(?!\.\d)", lambda m: m.group(0).replace(".", ""), s)
+    # 1,5 -> 1 virgül 5
+    s = re.sub(r"\b(\d+),(\d+)\b", r"\1 virgül \2", s)
+    return s
+
+
 def proofread(texts, log):
     """Ask Gemini to correct spelling / grammar / invented words without changing meaning or length."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -170,7 +198,7 @@ def install(r):
     r.synth_voice = synth_voice
 
     orig_speakable = r.speakable
-    r.speakable = lambda t: fix_numbers(orig_speakable(fix_bin(t)))
+    r.speakable = lambda t: fix_numbers(orig_speakable(voice_prep(fix_bin(t))))
 
     orig_render = r.render
 

@@ -121,9 +121,13 @@ def main():
         for i, r in enumerate(top))
     table = ("<table border='1' cellpadding='5' style='border-collapse:collapse'><tr><th>#</th><th>Video</th>"
              "<th>Kanal</th><th>İzlenme</th><th>Patlama</th><th>Hız</th><th>Abone</th></tr>" + table + "</table>")
-    analysis = call({"action": "report", "titles": "\n".join(lines), "table": table,
-                     "stats": f"{len(videos)} video tarandı, {len(rows)} tanesi filtreden geçti, son {DAYS} gün"})
-    analysis = analysis.strip()
+    try:
+        analysis = call({"action": "report", "titles": "\n".join(lines), "table": table,
+                         "stats": f"{len(videos)} video tarandı, {len(rows)} tanesi filtreden geçti, son {DAYS} gün"})
+        analysis = analysis.strip()
+    except Exception as e:  # noqa: BLE001  (Gemini 503 etc.: still save the title list)
+        log("report failed, saving titles only:", e)
+        analysis = "Bu hafta yapay zeka analizi alınamadı (servis yoğundu); yukarıdaki başlık listesi günceldir."
     stamp = now.strftime("%Y-%m-%d")
     body = [f"Son analiz: {stamp}", "Nişte en çok patlayan Shorts başlıkları:"]
     body += [f"- {r['title']} ({r['score']}x)" for r in top[:10]]

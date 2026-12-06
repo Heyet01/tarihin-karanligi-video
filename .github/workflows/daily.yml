@@ -2,9 +2,8 @@ name: Gunluk Video
 
 on:
   schedule:
-    # Asil baslatici zamanlayici.yml (12:00 ve 19:00). Bunlar sadece yedek:
+    # Asil baslatici zamanlayici.yml (gunde 1 video, 12:00). Bu sadece yedek:
     - cron: "37 9-11 * * *"      # ogle yedegi: 12:37-14:37 Turkiye
-    - cron: "37 16-18 * * *"     # aksam yedegi: 19:37-21:37 Turkiye
   workflow_dispatch:
     inputs:
       topic:
@@ -38,7 +37,7 @@ jobs:
           LAST=$(curl -s -m 20 "https://heyet01.github.io/tarihin-karanligi-video/state.json" | python3 -c "import json,sys,datetime as d; u=json.load(sys.stdin)['updated']; print(int((d.datetime.utcnow()+d.timedelta(hours=3)-d.datetime.fromisoformat(u)).total_seconds()//60))" 2>/dev/null || echo 9999)
           echo "son video $LAST dakika once"
           HOUR=$(TZ=Europe/Istanbul date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && ! echo " 12 13 14 19 20 21 " | grep -q " $HOUR "; then
+          if [ "${{ github.event_name }}" = "schedule" ] && ! echo " 12 13 14 " | grep -q " $HOUR "; then
             echo "Yedek saat cok gecikti ($HOUR), gece video atilmaz."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "$LAST" -lt 240 ]; then

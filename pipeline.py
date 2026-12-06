@@ -324,7 +324,7 @@ def main():
         "title": str(job.get("title") or job.get("cover_text") or "Tarihin Karanlığı")[:95].replace("<", "").replace(">", ""),
         "description": (str(job.get("description", "")).replace("<", "").replace(">", "")[:4600]
                         + {1: "\n\n⏰ 2. bölüm bu akşam kanalda!", 2: "\n\n⏪ 1. bölüm kanalda, önce onu izle!"}.get(pl["part"], "")
-                        + "\n\n🔔 Her gün 2 yeni tarih sırrı: abone ol, devamını kaçırma!"),
+                        + "\n\n🔔 Her gün yeni bir tarih sırrı: abone ol, devamını kaçırma!"),
         "fact_check": job.get("fact_check", ""),
         "cover_text": job.get("cover_text", ""),
         "script": script,

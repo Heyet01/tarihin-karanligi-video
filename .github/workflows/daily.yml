@@ -72,6 +72,10 @@ jobs:
           STYLE_V2: "1"
           TOPIC: ${{ github.event.inputs.topic }}
           CATEGORY: ${{ github.event.inputs.category }}
+          # Ses: Microsoft dogal okuma + kalin ton (kullanici secti 2026-12-08); engellenirse Piper'a duser
+          USE_EDGE: "1"
+          TTS_PITCH: "-50Hz"
+          TTS_RATE: "+6%"
         # voicefix: Microsoft sesi engellenirse bedava Piper sesiyle devam eder
         run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
 

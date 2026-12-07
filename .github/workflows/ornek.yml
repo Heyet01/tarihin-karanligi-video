@@ -17,6 +17,14 @@ on:
       category:
         required: false
         default: ""
+      tts_pitch:
+        description: "Microsoft ses tonu, orn -35Hz"
+        required: false
+        default: ""
+      tts_rate:
+        description: "Microsoft ses hizi, orn +8%"
+        required: false
+        default: ""
       name:
         description: "Kaydedilecek dosya adi (ornek.mp4)"
         required: false
@@ -54,7 +62,8 @@ jobs:
           PIPER_SPEED: ${{ github.event.inputs.piper_speed || '0.92' }}
           TOPIC: ${{ github.event.inputs.topic }}
           CATEGORY: ${{ github.event.inputs.category }}
-          JOB_STATE_READONLY: "1"
+          TTS_PITCH: ${{ github.event.inputs.tts_pitch || '+0Hz' }}
+          TTS_RATE: ${{ github.event.inputs.tts_rate || '+14%' }}
         run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
 
       - name: Videoyu ornek dalina koy

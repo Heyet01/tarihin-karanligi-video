@@ -1,35 +1,38 @@
-# TikTok Araştırması — 2 Aralık 2026
-Kaynak: Metricool (brand 7067413, 18 Kas–2 Ara), web aramaları. Rakamlar Metricool'dan; ort. izlenme süresi ve tam izlenme oranı API'den boş (null) döndü.
+# TikTok Araştırması — 7 Aralık 2026
+Kapsam: 23 Kas–6 Ara 2026 (14 gün), @tarihinkaranlig, Metricool brand 7067413
 
-## Kendi performansımız (son 14 gün, TikTok'ta yayınlanan 5 video, hepsi ~19–22 sn)
-- EN İYİ: Gök Tengri İnancının Bilinmeyen Sırrı (22 Kas) — 608 izlenme, 48 beğeni, 1 paylaşım
-- Kanuni'nin Zigetvar'da Saklanan Kalbi (1 Ara, henüz 1 günlük) — 179 izlenme, 2 beğeni, 0 paylaşım
-- Bizans Surlarını Yıkan Mühendis/Urban (23 Kas) — 176 izlenme, 5 beğeni, 0 paylaşım
-- Attila Roma'yı Neden Almadı? (21 Kas) — 123 izlenme, 6 beğeni, 0 paylaşım
-- EN KÖTÜ: Gordion'daki Midas Mezarı (20 Kas) — 25 izlenme, 3 beğeni, 0 paylaşım
-- Ortak nokta: En iyi video Türk mitolojisi/inanç ("neden tapınak yok?" gibi net bir şaşırtıcı soru). Anadolu antik (Midas) en zayıf; Türk/Osmanlı kimliği açık konular 120–600 bandında. Paylaşım neredeyse sıfır.
+## Kendi performansımız (izlenme / beğeni; yorum ve paylaşım hepsinde 0)
+- En iyi: Kanuni'nin Zigetvar'da Saklanan Kalbi (1 Ara) 293 / 5
+- 2.: Deli Dumrul Azrail'e Meydan Okudu (2 Ara) 283 / 7
+- 3.: Timur'u Durduran Gizemli Kış (5 Ara) 217 / 2
+- Orta: Urban'ın Topu / Bizans Surları (23 Kas) 177 / 6
+- Zayıf: Yavuz Sina Çölü (4 Ara) 135 / 1; Hasan Sabbah Alamut (3 Ara) 102 / 5
+- Zümrüdüanka/Kaf Dağı (6 Ara) 30 / 1 — veri çekildiğinde ~16 saatlikti, henüz yorumlanmamalı
+- 7 videoda toplam 1.237 izlenme, ortalama ~177 (Zümrüdüanka hariç ~201)
+- Ortak nokta (iyiler): ilk üçün üçü de ölüm temalı (Kanuni'nin ölümünün gizlenmesi, Azrail, Timur'un son seferi) + herkesin tanıdığı tek bir kahraman.
+- Ortak nokta (zayıflar): lojistik/strateji anlatısı (çöl geçişi, kale ele geçirme); Hasan Sabbah açıklamasında 👇 çağrısı yoktu.
+- Ortalama izlenme süresi, tam izlenme oranı, For You oranı Metricool'dan boş döndü — değerlendirilemedi.
 
 ## Paylaşılamayan günler
-- 4 gün "You have reached your Metricool account limit" hatası: 24, 26, 29, 30 Kasım (Endurance, Hun göçü, Miryokefalon, Bamsı Beyrek).
-- Ayrıca 18, 19, 25, 27, 28 Kasım için Metricool'da TikTok kaydı/videosu yok → 14 günün sadece 5'inde TikTok'ta video var.
-- 1 Aralık'ta paylaşım yeniden çalıştı (aylık sınır sıfırlandı); sınır büyük ihtimalle Aralık sonunda yine dolacak.
+- 14 günde 7 gün TikTok'a video GİTMEDİ: 24–30 Kasım.
+- 4'ü 'account limit' hatası (24, 26, 29, 30 Kas); 25, 27, 28 Kas için planlanmış gönderi kaydı bile yok.
+- 1–6 Aralık her gün yayınlandı (limit ay başında sıfırlandı).
 
-## Rakip/trend bulguları
-- Türkçe tarih/gizem hesaplarına dair aramalar somut hesap/veri döndürmedi; rakip rakamı yazılmadı.
-- Türkiye'de bu haftaya özgü tarih trendi aramada bulunamadı (sonuçlar 2025 yılı arkeoloji özetleriydi).
-- Algoritma (ttcalculator.net 2026 özeti, topluluk tahminleri): Ocak 2026'dan beri mutlak izlenme süresi de sayılıyor; <15 sn videolarda erişim ~%22 düştü, uzun videolar avantajlı.
-- Arama öncelikli indeksleme: konuşulan ses, ekran yazısı ve açıklama arama için okunuyor; anahtar kelimeli açıklamalar ~%25 daha fazla gösterim, yalnız hashtag ile keşif ~%15 düşük.
-- 10K altı hesaplara yeni içerik üretici desteği genişletildi (~+%25); orijinal ses ~%10 avantaj; video 48 saate kadar değerlendiriliyor.
-- Yalnızca 1 dakikanın üstündeki videolar Creator Rewards'a uygun.
+## Rakip / trend bulguları
+- Türkçe tarih/gizem TikTok hesaplarına dair güvenilir, rakamlı kaynak bulunamadı (4 aramada yalnız genel listeler çıktı); rakip karşılaştırması yapılamadı.
+- Türk sitelerinde öne çıkan tarih kısa video başlıkları tek bir şaşırtıcı iddiaya dayanıyor (ör. "Tek tokatla at deviren delibaşlar").
+- Algoritma (Hootsuite Kas 2026, ttcalculator, Micky Weis): TikTok giderek arama motoru gibi çalışıyor; açıklama metni aramada indeksleniyor; izlenme süresi/tamamlama beğeniden önemli; video önce takipçilerde test ediliyor; 15+ hashtag spam sinyali.
+- TikTok Next 2026 raporu: "Curiosity Detours" — kullanıcılar merak tavşan deliklerine giriyor; gizem/tarih formatına uygun.
+- Bu hafta Türkiye'de trend olan belirli bir tarih konusu kaynaklarda bulunamadı.
 
 ## TikTok'a özel 3 öneri
-1. Süreyi 20 sn'den 40–60 sn'ye çıkarmayı test edin (mutlak izlenme süresi artık ödüllendiriliyor); ilk 2 sn'de Gök Tengri tipi "neden ...?" sorusu.
-2. Açıklamanın ilk cümlesine ve ekran yazısına aranabilir anahtar kelimeleri koyun (ör. "Kanuni Sultan Süleyman Zigetvar"); seslendirmede de aynı kelimeleri söyleyin.
-3. Metricool aylık sınırı: Aralık'ta gün sayısını sınıra göre planlayın veya ay sonunda TikTok'a elle (uygulamadan) yükleme yedeği koyun; aksi halde ay sonu 4+ gün kaybı tekrarlanır.
+1. Kasım'da ay sonu limiti 7 günü yedi; Aralık'ta paylaşım sayısını izleyin, limit dolarsa o günlerin videosunu TikTok uygulamasından elle yükleyin (ücretsiz).
+2. Başlık ve açıklamanın ilk cümlesine aranacak kelimeleri koyun (kişi + olay + yıl, ör. "Kanuni Zigetvar 1566 ölüm"); hashtag sayısını 5'te tutun.
+3. 14 günde yorum ve paylaşım sıfır: soruyu videonun sonunda sesli ve iki seçenekli sorun; ölüm/son anlar temalı konulara ağırlık verin (en iyi 3 videonun ortak noktası).
 
-## TikTok konu önerileri (5)
-Türk mitolojisi ve destanları | Ergenekon: Demir dağın eritilip yurttan çıkılması (efsane)
-İlk Türk devletleri ve Orta Asya | Orhun Yazıtları: Bilge Kağan'ın Türk milletine taşa kazıttığı uyarı
-Selçuklu ve erken Türk | Malazgirt 1071: Esir düşen İmparator Romen Diyojen'i Alp Arslan neden serbest bıraktı?
-Osmanlı | 1730 Patrona Halil İsyanı: Lale Devri'ni bitiren gün
-Dünya gizemleri | 1959 Dyatlov Geçidi olayı: Çadırı içeriden yırtıp kaçan dokuz dağcı
+## TikTok'ta işe yarayacak 5 konu
+- Osmanlı | Fatih Sultan Mehmed'in 1481'deki ani ölümü ve zehirlenme şüphesi
+- Selçuklu ve erken Türk | Malazgirt'te esir düşen İmparator Romen Diyojen'in Alparslan tarafından serbest bırakılması (1071)
+- İlk Türk devletleri ve Orta Asya | Orhun Yazıtları'nın 1889'da bulunuşu ve Thomsen'in 1893'te çözmesi
+- Türk mitolojisi ve destanları | Ergenekon'dan demir dağı eriterek çıkış (efsane)
+- Dünya gizemleri | Dyatlov Geçidi'nde dokuz dağcının ölümü (1959)

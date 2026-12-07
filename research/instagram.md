@@ -1,36 +1,37 @@
-# Instagram Araştırması — 2026-12-02
-Kaynak: Metricool brand 7067413, IGRE metrikleri, 18.11–02.12.2026 (14 gün). 01.12 ve 30.11 Reels'leri henüz 1-2 günlük.
+# Instagram Araştırması — 7 Aralık 2026
+Kaynak: Metricool (23 Kas–7 Ara, 20 Reels döndü) + 4 web araması.
 
-## Bizim performans (20 Reels; 14 günde 28 beklenirdi → 8 yayın eksik görünüyor, kontrol edilmeli)
+## Bizim performans
 En iyi 3:
-- Bamsı Beyrek'in esaret sırrı (30.11) — 1.596 izl., ort. 14,9 sn, ilk 3 sn %49,6, 0 paylaşım, 5 kayıt
-- Gök Tengri neden tapınak yapmadı (22.11) — 1.531 izl., 7,3 sn, %41,7, 5 paylaşım, 4 kayıt
-- Urban'ın Şahi topu / Bizans surları (23.11) — 982 izl., 6,9 sn, %41,3
-(4. Attila Roma'yı neden almadı — 881 izl., %45,0)
-Ortak nokta: Türk kimliği + "neden/nasıl" sorusu + somut tuhaf detay (tapınaksız inanç, dev top, yıllarca esaret). Türk mitolojisi 2/3.
+- Bamsı Beyrek'in esareti (30 Kas) — 1.599 izl., ort. 14,9 sn, ilk 3 sn %49,6, 5 kaydetme
+- Urban'ın Şahi topu (23 Kas) — 982 izl., 6,9 sn, %41,3
+- Hunların Avrupa'ya girişi (26 Kas) — 380 izl., 8,2 sn, %41,7
 En kötü 3:
-- Rasputin neden öldürülemedi (30.11, 2 günlük) — 80 izl., %43,5 (başlıkta "Raspotin" yazım hatası)
-- Tutankamon laneti (29.11) — 88 izl., 4,5 sn, %29,9
-- Yavuz Sultan Selim şirpençe (18.11) — 122 izl., %38,4
-Ortak nokta: üçü de çok işlenmiş klasik konular; yabancı "dünya gizemi" konuları (Tutankamon, Rasputin, Moctezuma 128, Tac Mahal 128) bu dönemde hep 130 altında.
-1.000+ izlenme alan Reels: 2 / 20.
-Geçmiş bulguya güncelleme: %38+ ilk 3 sn gerekli ama yeterli değil (Rasputin %43,5→80, Miryokefalon %40,9→125, Kanuni %40→208). Büyük isim tek başına yetmiyor; yabancı büyük isimler bizde tutmadı.
-Paylaşım/kayıt neredeyse hep 0 → algoritmanın en sevdiği "gönderme" sinyali zayıf.
-Ek: Kanuni açıklamasında "iki bin on altıda" yazıyla geçiyor (TTS metni açıklamaya sızmış) → açıklamada rakam kullanılmalı.
+- Rasputin neden öldürülemedi (30 Kas) — 81 izl., 6,2 sn, %44,3
+- Tutankamon laneti (29 Kas) — 89 izl., 4,4 sn, %29,5
+- Deli Dumrul (2 Ara) — 123 izl., 4,2 sn, %34,6
+1.000+ alan Reels: 1/20 (Bamsı Beyrek). 300+ alan: 5/20.
+Ortak noktalar: en iyi 5'in (Bamsı, Urban, Hunlar, Zümrüdüanka, Kanuni) hepsi Türk tarihi/mitolojisi ve ilk 3 sn oranı %41+. En kötüler ağırlıkla yabancı/dünya konuları, ort. izlenme süresi 4–6 sn.
+Geçmiş bulguya düzeltme: büyük isim tek başına yetmiyor (Rasputin, Tutankamon en dipte). %38+ ilk 3 sn oranı da yetmiyor: 10 Reels %38'i geçti, sadece 1'i 1.000'e ulaştı; fark yaratan ort. izlenme süresi (Bamsı 14,9 sn).
+Paylaşım zayıf: 20 Reels'te toplam 3 paylaşım, 12 kaydetme.
+Not: Viking Reels'i 19,8 sn ort. süre aldı ama 150 izlenmede kaldı.
 
-## Rakip/trend bulguları
-- Türkçe tarih/gizem Reels hesapları için arama somut hesap/konu verisi döndürmedi (sonuçlar genel keşfet/algoritma rehberleri). Rakam yok.
-- 2026 Reels algoritma rehberleri (SocialPilot Eyl. 2026, Buffer, Later) Mosseri'nin açıkladığı 3 ana sinyali öne çıkarıyor: izlenme süresi, erişim başına beğeni, erişim başına DM ile gönderme. Orijinal içerik öncelikli; aynı anda başka platformda filigranlı yayın cezalandırılıyor.
-- Türkiye arkeoloji gündemi: 2025-26 kazı buluntuları (AA, TRT Haber, Halk TV arkeoloji) sürekli haber; bu haftaya özgü büyük bir tarih gündemi bulunamadı.
+## Rakip / trend bulguları
+- Reels algoritması 2026: DM ile gönderim, izlenme süresi/tamamlama ve özgünlük ana sinyaller; başka platform filigranı ve kopya içerik cezalandırılıyor (que.es, Haz 2026).
+- "Senin Algoritman" kontrolü: kullanıcı konu seçip Reels akışını yönlendiriyor; konunun net etiketlenmesi önem kazandı.
+- Reels izlenmelerinin %55+'ı takip etmeyenlerden geliyor; 1.000+ takipçili hesaplar Trial Reels ile takipçi dışına test yapabiliyor.
+- Türk tarih hesaplarında askeri/siyasi olaylar ve Türk tarihi ön planda (DergiPark; @tarihselmizah, @mizahsentarih, @avartarih incelemesi).
+- #osmanlı: ~2M gönderi, rekabet çok yüksek; #osmanlıtarihi, #osmanlıdevleti daha niş.
+- Bu hafta Türkiye gündeminde öne çıkan belirgin bir tarih konusu bulunamadı.
 
 ## Instagram'a özel 3 öneri
-1. Dünya gizemlerini Türk bağlantısıyla çerçevele ("Türkler ... ile karşılaşınca") ya da oranı azalt; Türk mitolojisi/erken Türk payını artır.
-2. Gönderme sinyali için ilk saniyede soru + sonda "bunu bilmeyen arkadaşını etiketle/gönder" net çağrısı; açıklamada yazım hatası/yazıyla rakam kontrolü.
-3. Bamsı Beyrek gibi hikâye anlatımlı (14,9 sn ort.) destan bölümleri seri yap: "Dede Korkut 1/5" — izlenme süresi en güçlü sinyal.
+1. Paylaşımı artır: açıklamadaki "gönder" çağrısı çalışmıyor; videonun son 2 sn'sine ekran yazısıyla somut çağrı ("Bunu tarih meraklısı arkadaşına at").
+2. Türk tarihi/destan ağırlığını artır; dünya konularında Türk bağlantısı olanları seç (Urban → Fatih gibi).
+3. Hashtag'de #osmanlı yanına niş etiket (#osmanlıtarihi, #dedekorkut, #türkmitolojisi); takipçi 1.000'i geçtiyse Trial Reels dene.
 
-## 5 konu önerisi
-Türk mitolojisi ve destanları | Deli Dumrul'un Azrail'e meydan okuması (efsane)
-Türk mitolojisi ve destanları | Tepegöz'ü kör eden Basat (efsane)
-İlk Türk devletleri ve Orta Asya | Mete Han'ın ıslıklı oklarla verdiği sadakat testi
-Osmanlı | Rumeli Hisarı'nın birkaç ayda yükselişi ve geçiş izni vermeyen Venedik gemisinin batırılması (1452)
-Selçuklu ve erken Türk | Malazgirt'te esir düşen Bizans imparatoru Romen Diyojen'e Alparslan ne dedi?
+## Instagram için 5 konu önerisi
+Osmanlı | Fatih'in gemileri karadan Haliç'e yürütmesi (1453)
+Selçuklu ve erken Türk | Sultan Sencer'in Oğuzlara esir düşüp yıllarca tutsak kalması (1153)
+İlk Türk devletleri ve Orta Asya | Bilge Kağan'ın kendi buyruğu tarafından zehirlenmesi (734)
+Türk mitolojisi ve destanları | Ergenekon'da demir dağı eritip çıkış (efsane)
+Dünya gizemleri | Dyatlov Geçidi'nde dokuz dağcının gizemli ölümü (1959)

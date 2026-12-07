@@ -1,28 +1,28 @@
-# Ses Direktörü — 2026-12-02
-Not: Ses dosyalarını DİNLEMEDİM (bulut ortamı); bulgular kod (voicefix.py, render.py speakable/drone) + topics.txt + Metricool'a dayanır, tahmindir.
-Metricool IG 14 gün ort. izlenme: Türkçe isimli konular yüksek (Bamsı Beyrek 14,9 sn; Hunlar 8,2; Gök Tengri 7,3), yabancı isimliler düşük (Endurance 4,0; Tutankamon 4,5; Moctezuma 5,4; Rasputin 6,0). Telaffuzla ilişkisi kanıtlı değil ama yabancı isim okunuşu risk.
+# Ses Direktörü — 7 Aralık 2026
+Yöntem: Ses dosyalarını dinleyemedim (Piper modeli bu ortamdan indirilemedi). Bunun yerine metinleri voicefix.py + render.speakable zincirinden geçirdim ve Piper'ın kullandığı espeak-ng (tr) fonemlerine çevirdim. Aşağıdaki hatalar duyulmadı, fonem çıktısında görüldü.
+Performans (Metricool IG, 23 Kas–7 Ara, ort. izlenme sn): Bamsı Beyrek 14,9 · Viking 19,8 · Hunlar 8,2 · Kanuni 7,4 · Urban 6,9 | en düşük: Endurance 4,0 · Deli Dumrul 4,2 · Tutankamon 4,4 · Miryokefalon 4,6 · Truva 4,9. Bu farkın sesten mi yoksa konudan mı geldiği verilerden ayrılamıyor.
+Not: 30 Kas Reels başlığında "Raspotin" yazıyor (yazım hatası, ses değil; başlık üreten adım kontrol edilmeli).
 
-## Riskli kelimeler (yakın konular → Piper için yazım)
-- Shackleton → Şekıltın | Endurance → Endürıns | Machu Picchu → Maçu Pikçu
-- Leonardo da Vinci → Leonardo da Vinçi | Herculaneum → Herkulanyum | Moctezuma → Moktesuma
-- D.B. Cooper → Di Bi Kupır | L'Anse aux Meadows → Lans o Medovs | Codex Gigas → Kodeks Gigas
-- Arthur → Artur | Lusitania → Lusitanya | Hindenburg → Hindenburg (ok) | Dyatlov → Dyatlof
-- Pripyat → Pripyat (ok) | Kailasa, Ellora → ok | Rasputin → Rasputin (başlıkta "Raspotin" yazım hatası vardı)
-- Romen Diyojen, Alparslan, Bilge Kağan, Mete Han, Tepegöz, Basat, Azrail, Göbeklitepe → Türkçe, sorun beklenmez
-- II. Abdülhamid → "ikinci Abdülhamid": speakable zaten düzeltiyor ✔
-- 1071, 1452'de, 1959, 2022'de, 7000 → yazıya çevriliyor, ek korunuyor ✔; M.Ö./M.S./Hz./%50/yy. ✔
-- zekâ, kâğıt gibi şapkalılar: espeak tr genelde düzgün; düşük risk
+## Risk taşıyan kelimeler (yazılan → doğru okunuş) — yakın konulardan
+- "II. Abdülhamid" cümle başında → "Ikinci" olarak çıkıyor, "ıkıncı" gibi okunuyor → **İkinci Abdülhamid** (GERÇEK HATA, aşağıda öneri 1)
+- FBI (D.B. Cooper konusu) → espeak "fbı" diye yutuyor → **Ef Bi Ay**
+- CIA → "Ce I A" → **Si Ay Ey**; KGB → "Ke Ge Be" (kabul edilebilir)
+- 1914-1918 → "on dört-bin" bitişik, durak yok → **bin dokuz yüz on dört ile bin dokuz yüz on sekiz**
+- 100. yıl / 60 ve üstü sıralı sayılar → "yüz" (sıra değil) → **yüzüncü**
+- Thomsen (Orhun Yazıtları) → "Th" İngilizce okunuyor → **Tomsen**
+- Kailasa → "Ka-i-lasa" → **Kaylasa**
+- Washington/Wilhelm gibi W'li isimler → "w" sesi → **Vaşington / Vilhelm** (gelecek konular için)
+Doğru çıkanlar (dokunmaya gerek yok): Shackleton, Endurance, D.B., Cooper, Machu Picchu, da Vinci, Herculaneum, Moctezuma, L'Anse aux Meadows, Codex, Arthur, Lusitania, Dyatlov, Hindenburg, Pripyat, Çernobil, Napolyon, Merer, Sfenks, Truva, Petra, Ellora, Romen Diyojen, Alparslan, Kağan (kaan), Göbeklitepe, Derinkuyu, Tepegöz, Basat, zekâ, MÖ, Hz., XVI. yüzyıl, 13'üncü, 1453'te, 1.600, %49,6, 75 kg, 1 m.
 
 ## Mevcut düzeltmelerin kapsamadığı durumlar
-1. Noktalı binlik: "7.000 yıl" → fix_numbers "7.sıfır", "1.600 yıllık" → "1.altı yüz" olur (000/600 ayrı sayı sanılıyor). Göbeklitepe/İznik konularında risk.
-2. Ondalık: "1,5 milyon" → "1,beş milyon".
-3. Noktasız kısaltmalar yok: MÖ, MS, ABD, SSCB, NASA, UNESCO, km, kg → harf harf / bozuk okunabilir.
-4. Yabancı isim sözlüğü hiç yok; Gemini proofread sadece yazım düzeltiyor, okunuş değil (ve doğru yazımı değiştirmemeli, çünkü altyazıyı da değiştiriyor).
-5. Gemini sayıları sahne metninde yazıya çeviriyor → açıklamaya sızıyor ("iki bin on altıda", "dörtyüz yetmişbeş" bitişik/yanlış). Sayıyı yazıya çevirmek zaten fix_numbers'ın işi.
-6. Romen rakamı sadece I/V/X/L; noktasız tek "I" ve C/D/M yok (yakın konularda gerek yok).
+- render.speakable içindeki roman()/dotted() cümle başında w[:1].upper() kullanıyor; "i" → "I" oluyor (Türkçe "İ" değil). Sadece "ikinci" etkileniyor ama II./2. çok sık (II. Abdülhamid, 2. Dünya Savaşı, II. Mehmed).
+- Kısaltma listesinde FBI/CIA/KGB/NATO yok (NATO doğru okunuyor).
+- Yıl aralıklarındaki tire ("-", "–") ele alınmıyor.
+- Sıralı sayı çevirisi 1–59 ile sınırlı; 60+ ve cümle sonundaki "100." kardinal okunuyor.
+- Müzik: drone ortalama -34/-36 dBFS, ses tepe 0,89'a normalize → müzik sesin ~15 dB altında, uygun; ama son mikste LUFS normalizasyonu yok (sadece tepe normalizasyonu), platformlar -14 LUFS bekliyor.
+- Tempo: PIPER_SPEED 0.92 (≈%8 hızlı) ve sahne arası 0,25 sn — makul; değişiklik önermiyorum.
 
-## Öneriler (hepsi ücretsiz, onay sonrası)
-1. voicefix.py: SADECE sese giden r.speakable zincirine PRON sözlüğü ekle ({"Shackleton":"Şekıltın", "Machu Picchu":"Maçu Pikçu", "D.B.":"Di Bi", ...}, büyük/küçük harf duyarsız, kelime sınırlı). Altyazı/başlık doğru yazımla kalır, ses doğru okur. Yeni yabancı konu eklenince sözlüğe 1 satır.
-2. voicefix.py fix_numbers başına: "(\d{1,3})\.(\d{3})" → binlik noktayı sil; "(\d+),(\d+)" → "X virgül Y"; MÖ/MS/ABD/SSCB/km/kg için noktasız kısaltma listesi (milattan önce, Amerika Birleşik Devletleri, Sovyetler Birliği, kilometre, kilogram).
-3. voicefix.py proofread istemi: "sayıları yazıya çevir" cümlesini kaldır (sayılar rakamla kalsın; altyazı/açıklama temiz, sese fix_numbers çevirir) ve "yabancı özel isimlerin yazımına dokunma" ekle. Tempo (PIPER_SPEED 0.92) ve müzik (drone ~-25 dB altında, ses peak 0.89) iyi; değiştirme. Yalnız açılış "boom"u (0.32, ilk 1,6 sn) hook'un ilk kelimesini maskeleyebilir → dinleyip gerekirse 0.2'ye düşür (render.py drone).
-Kaynaklar: shortsfast.com/blog/mix-background-music-under-narration-without-masking-speech, overseeros.com/blog/background-music-volume-under-voiceover (müzik konuşmanın ~15-25 dB altında), tts.ai/voices/piper-dfki-turkish
+## Öneriler (hepsi ücretsiz, uygulama kullanıcı onayına bağlı)
+1. voicefix.py, install() içindeki r.speakable satırı: sonuca `re.sub(r"\bIkinci\b", "İkinci", ...)` ekle (veya render.py roman()/dotted() içinde `"İ" if w[0]=="i" else w[0].upper()`). Neden: II. Abdülhamid yakın konuda, şu an yanlış okunacak.
+2. voicefix.py PRON/_ABBR2'ye ekle: FBI→Ef Bi Ay, CIA→Si Ay Ey, Thomsen→Tomsen, Kailasa→Kaylasa, Washington→Vaşington; ve `(\d)\s?[-–]\s?(\d)` → `\1 ile \2`. Neden: D.B. Cooper, Orhun, Ellora konuları sırada; altyazı doğru yazımı korur (voice_prep sadece sese uygulanıyor).
+3. render.py son ffmpeg adımına (satır ~992, -c:a aac önce) `-af loudnorm=I=-14:TP=-1.5:LRA=11` ekle. Neden: Piper sesi tepeye göre normalize ediliyor, algılanan ses seviyesi videodan videoya değişebilir; Shorts/Reels/TikTok -14 LUFS'a göre ayarlıyor (kaynak: shortsfast.com, dev.to LUFS -14 rehberi).

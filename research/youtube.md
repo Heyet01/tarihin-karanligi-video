@@ -1,40 +1,40 @@
-# YouTube Araştırması — 2026-12-02
-Kaynak: YouTube API (son 16 video, 2 Ara 09:37 UTC), stats_history.json, insights.txt (16 Kas), web.
+# YouTube Araştırması — 2026-12-07
+Kaynak: YouTube API (son 16 yükleme, 07.12 08:48 itibarıyla), insights.txt (2026-11-16), stats_history.json, web araması.
 
-## Kanal durumu
-- Haftalık izlenme düşüyor: 4.149 (16 Kas) → 2.312 (23 Kas) → 985 (30 Kas). Abone 79 → 77.
-- 30 Kas haftası 8 yükleme kaçırıldı (25 ve 27 Kas hiç video yok; 24 ve 26 Kas sadece öğlen).
-- Öğlen > akşam: 23 Kas 224 vs 106, 30 Kas 198 vs 96,5 ort. izlenme.
+## Bizim son videolarımız (29.11–06.12)
+En iyi 3:
+- Ayn Calut'ta Moğolları Durduran Türk Sırrı — 918 izlenme (02.12, öğlen)
+- Yavuz Sina Çölünü Nasıl Geçti? — 454 (04.12, öğlen)
+- Timur'u Durduran Gizemli Kış — 362 (05.12, öğlen)
+Ortak nokta: hepsi Türk/İslam hükümdarı + askeri sefer/zafer, hepsi öğlen yayını, başlıkta "nasıl/durduran" merak kalıbı.
+En kötü 3 (en az 2 günlük olanlar):
+- Piramitleri Kim İnşa Etti? — 0 izlenme (03.12 akşam; yayın/görünürlük sorunu olabilir, kontrol edilmeli)
+- Moctezuma'nın Kayıp Hazinesi Nereye Gitti? — 140 (01.12 akşam)
+- Vikinglerin Amerika'daki Gizli İzi — 141 (05.12 akşam)
+Ortak nokta: hepsi dünya/yabancı konu ve akşam yayını. (Zümrüdüanka/Kaf Dağı 1 günde 13 izlenme, henüz erken.)
+Yayın saati: öğlen videoları ort. ~380, akşam videoları ort. ~150 izlenme (son 15 video, 1 günlük hariç).
+Haftalık: 23–29 Kasım haftasında yalnız 6 yükleme, 8 kaçırılan yayın; haftalık izlenme 985 (önceki hafta 2312). Abone 77.
+Mitoloji (Deli Dumrul 204, Bamsı Beyrek 165) orta seviyede.
+Not: kJXYYs2d4hI oynatma listesinde var ama istatistik dönmedi (gizli/planlı olabilir).
 
-## En iyi 3 (son 16 video)
-1. Attila Roma'yı Neden Almadı? — 733 izlenme, 13 beğeni
-2. Gök Tengri İnancının Bilinmeyen Sırrı — 710 izlenme, 14 beğeni
-3. Ani Harabeleri'nin Terk Edilme Sırrı — 376 izlenme
-Ortak nokta: herkesin tanıdığı tek bir isim/yer + Türk kimliği; Attila'da doğrudan "Neden?" sorusu.
+## Rakiplerde tutan konu ve başlık kalıpları (insights.txt)
+- Dağdan oyulmuş yapılar 12.8x; sular çekilince çıkan tarih (Halfeti) 3.9x.
+- Padişahların bilinmeyen kişisel yönleri (Yıldırım Bayezid 5.6x).
+- "Bildiğiniz yanlış" / ezber bozan (Napolyon kısa mıydı 2.8x); karanlık/lanetli eser (Şeytan mı yazdı 5.0x).
+- Tutmayan: sıradan ders bilgisi ("Askerlik kaç yıldı" 1.0x), zorlama benzetmeler.
+- Kalıplar: "Bu Yapı İnşa Edilmedi, ... Çıkarıldı!", "[Hükümdar]'ın Kimsenin Bilmediği ...", "[Olay] Hakkında Bildiğiniz En Büyük Yalan".
 
-## En kötü 3 (bugünkü Ayn Calut hariç, henüz 0)
-1. Avrupa'yı Sarsan Büyük Göçün Sırrı — 7 izlenme
-2. Haliç Zincirini Kıran Osmanlı Planının Sırrı — 60 izlenme
-3. Kaya Oyması Petra Şehri Nasıl Gizlendi? — 94 izlenme (Moctezuma 73 ama 1 günlük)
-Ortak nokta: başlıkta somut kahraman/isim yok veya bilinen olay tanıdık olmayan açıdan anlatılmış; uzun, soyut "…'nın Sırrı" kuyruğu.
-
-## Rakiplerde tutanlar (insights.txt, 16 Kas)
-- Konu: dağdan oyulan yapılar (12.8x), padişahın bilinmeyen kişiliği (5.6x), "sular çekilince çıkan tarih" (3.9x), ezber bozan yanlış bilinenler (Napolyon 2.8x).
-- Tutmayan: ders kitabı bilgisi (Osmanlı'da askerlik 1.0x), belirsiz başlık (Dağın Karanlık Yüzü 0.6x).
-- Kalıplar: "Bu X inşa edilmedi, …!", "[Hükümdar]'ın kimsenin bilmediği …", "[Kişi/Olay] hakkında bildiğiniz en büyük yalan", "X gerçekten … mıydı?".
-
-## YouTube trendleri (web)
-- Güncel raporlara göre Shorts algoritması yeni yüklemeleri (freshness) öne çıkarıyor; arama da daha etkili.
-- Yeniden yüklenen/kopya Shorts erişim kaybediyor; Tem 2026'dan beri "inauthentic/AI slop" içerik para kazanamıyor ve itiliyor.
+## YouTube güncel (web)
+- Kaynaklara göre Shorts algoritması yeni yüklemelere (tazelik) ve aramaya daha fazla ağırlık veriyor; yeniden yüklenen/özgün olmayan içeriğin erişimi düşürülüyor.
 
 ## YouTube'a özel 3 öneri
-1. "…Sırrı" kalıbını azalt (son 16 başlığın 9'unda var); ünlü isim + soru/ezber bozan kalıba geç ("Attila Roma'yı Neden Almadı?" tipi).
-2. Günde 2 yükleme kesintisiz olsun; boş günler freshness'a dayalı dağıtımı kesiyor. Öğlen slotuna en güçlü Türk konusu.
-3. Otomatik videoda özgünlük: her videoda belgeli tek somut detay (tarih, sayı, kaynak), başlıkta yazım kontrolü ("Raspotin" → Rasputin).
+1. Türk hükümdarı/sefer konularını öğlen slotuna koy; dünya konularını akşama koyacaksan "ezber bozan" açıyla seç.
+2. Başlığa aranabilir özel isim + soru/merak ekle (ör. "Yavuz ... Nasıl Geçti?"); tazelik nedeniyle günde 2 yayını aksatma.
+3. 0 izlenmeli "Piramitler" videosunun durumunu kontrol et; her videoda özgün anlatım/görsel kullan (tekrar içerik cezası).
 
-## 5 konu önerisi
-Osmanlı | II. Abdülhamid'in marangozluk atölyesi ve polisiye roman tutkusu
-Selçuklu ve erken Türk | Divriği Ulu Camii kapısına düşen namaz kılan adam gölgesi
-İlk Türk devletleri ve Orta Asya | Bilge Kağan Yazıtı'ndaki "Çin'in tatlı sözüne kanma" uyarısı
-Türk mitolojisi ve destanları | Ergenekon: demir dağı eriterek çıkan Türkler (efsane)
-Dünya gizemleri | İznik Gölü'nün sularının altında bulunan erken Bizans bazilikası
+## YouTube için 5 konu önerisi
+Osmanlı | Yıldırım Bayezid'in Ankara Savaşı'ndan önceki kararları ve Timur'a mektupları
+Selçuklu ve erken Türk | Malazgirt'te Alparslan'ın esir Romen Diyojen'e davranışı
+İlk Türk devletleri ve Orta Asya | Bilge Kağan'ın Orhun Yazıtları'ndaki Türk milletine uyarısı
+Dünya gizemleri | İznik Gölü'nde sular altından çıkan bazilika
+Türk mitolojisi ve destanları | Ergenekon'da demir dağın eritilmesi (efsane)

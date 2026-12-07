@@ -7,3 +7,4 @@
 2026-12-02 | Müdür konu havuzuna 8 konu ekledi; haftanın videosu sistemi başladı | topics.txt | Haftanın videosu ortalamanın üstünde izlenir | 
 2026-12-02 | Ses: yabancı isim okunuş sözlüğü, 7.000/1,5 sayıları, MÖ/ABD/km kısaltmaları (sadece ses, yazı aynı) | voicefix.py | Yabancı isimli videolarda ortalama izlenme süresi artar | 
 2026-12-04 | YouTube ve Instagram günde 2 videodan 1 videoya indi (sadece 12:00) | zamanlayici.yml | Video başına izlenme artar, toplam izlenme düşmez | 
+2026-12-08 | Ses Microsoft doğal okumaya geçti, ton kalınlaştırıldı (kullanıcı seçti) | daily.yml | Ortalama izlenme süresi ve ilk 3 sn oranı artar | 

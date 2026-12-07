@@ -1,7 +1,26 @@
 name: Ornek Video (paylasmaz)
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      use_edge:
+        description: "1 = Microsoft sesi (edge-tts) dene"
+        required: false
+        default: ""
+      piper_speed:
+        description: "Piper hizi (length-scale), bos = 0.92"
+        required: false
+        default: ""
+      topic:
+        required: false
+        default: ""
+      category:
+        required: false
+        default: ""
+      name:
+        description: "Kaydedilecek dosya adi (ornek.mp4)"
+        required: false
+        default: "ornek.mp4"
 
 permissions:
   contents: write
@@ -31,11 +50,17 @@ jobs:
           HORDE_API_KEY: ${{ secrets.HORDE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STYLE_V2: "1"
+          USE_EDGE: ${{ github.event.inputs.use_edge }}
+          PIPER_SPEED: ${{ github.event.inputs.piper_speed || '0.92' }}
+          TOPIC: ${{ github.event.inputs.topic }}
+          CATEGORY: ${{ github.event.inputs.category }}
+          JOB_STATE_READONLY: "1"
         run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
 
       - name: Videoyu ornek dalina koy
         env:
           GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.inputs.name || 'ornek.mp4' }}
         run: |
           V=$(ls out/site/*/video_ig.mp4 | head -1)
           ls -la "$V"
@@ -44,8 +69,8 @@ jobs:
           ACC="Accept: application/vnd.github+json"
           curl -sf -H "$AUTH" -H "$ACC" "$API/git/ref/heads/ornek" > /dev/null || \
             curl -sf -H "$AUTH" -H "$ACC" -X POST "$API/git/refs" -d "{\"ref\":\"refs/heads/ornek\",\"sha\":\"$GITHUB_SHA\"}" > /dev/null
-          SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/ornek.mp4?ref=ornek" | jq -r '.sha // empty')
+          SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/$NAME?ref=ornek" | jq -r '.sha // empty')
           base64 -w0 "$V" > /tmp/v.b64
           jq -n --rawfile c /tmp/v.b64 --arg s "$SHA" \
             '{message: "ornek video", content: $c, branch: "ornek"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/put.json
-          curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/ornek.mp4" --data @/tmp/put.json > /dev/null && echo "ornek.mp4 kaydedildi"
+          curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/$NAME" --data @/tmp/put.json > /dev/null && echo "$NAME kaydedildi"

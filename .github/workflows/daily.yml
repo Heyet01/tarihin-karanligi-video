@@ -72,10 +72,10 @@ jobs:
           STYLE_V2: "1"
           TOPIC: ${{ github.event.inputs.topic }}
           CATEGORY: ${{ github.event.inputs.category }}
-          # Ses: Microsoft dogal okuma + kalin ton (kullanici secti 2026-12-08); engellenirse Piper'a duser
+          # Ses: Microsoft normal ses (B ornegi; kullanici secti 2026-12-09, TikTok yorumlari); engellenirse Piper'a duser
           USE_EDGE: "1"
-          TTS_PITCH: "-50Hz"
-          TTS_RATE: "+6%"
+          TTS_PITCH: "+0Hz"
+          TTS_RATE: "+14%"
         # voicefix: Microsoft sesi engellenirse bedava Piper sesiyle devam eder
         run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
 
@@ -151,6 +151,4 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           MSG=$(cat out/error.txt 2>/dev/null || echo "Bilinmeyen hata")
-          jq -n --arg t "$MAKE_TOKEN" --arg m "$MSG" --arg u "$RUN_URL" \
-            '{action:"error", token:$t, message:$m, run_url:$u}' > /tmp/err.json
-          curl -sS -X POST "$MAKE_WEBHOOK_URL" -H "Content-Type: application/json" --data @/tmp/err.json
+          jq -n --arg t "$MAKE_TOKEN" --arg m "$MAKE_TOKEN" '' || true

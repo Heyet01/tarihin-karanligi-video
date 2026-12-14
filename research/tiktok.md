@@ -1,38 +1,34 @@
-# TikTok Araştırması — 7 Aralık 2026
-Kapsam: 23 Kas–6 Ara 2026 (14 gün), @tarihinkaranlig, Metricool brand 7067413
+# TikTok Araştırması — 14 Aralık 2026
+Kaynak: Metricool (brand 7067413) TikTok videoları 30 Kas–14 Ara + 4 web araması.
 
-## Kendi performansımız (izlenme / beğeni; yorum ve paylaşım hepsinde 0)
-- En iyi: Kanuni'nin Zigetvar'da Saklanan Kalbi (1 Ara) 293 / 5
-- 2.: Deli Dumrul Azrail'e Meydan Okudu (2 Ara) 283 / 7
-- 3.: Timur'u Durduran Gizemli Kış (5 Ara) 217 / 2
-- Orta: Urban'ın Topu / Bizans Surları (23 Kas) 177 / 6
-- Zayıf: Yavuz Sina Çölü (4 Ara) 135 / 1; Hasan Sabbah Alamut (3 Ara) 102 / 5
-- Zümrüdüanka/Kaf Dağı (6 Ara) 30 / 1 — veri çekildiğinde ~16 saatlikti, henüz yorumlanmamalı
-- 7 videoda toplam 1.237 izlenme, ortalama ~177 (Zümrüdüanka hariç ~201)
-- Ortak nokta (iyiler): ilk üçün üçü de ölüm temalı (Kanuni'nin ölümünün gizlenmesi, Azrail, Timur'un son seferi) + herkesin tanıdığı tek bir kahraman.
-- Ortak nokta (zayıflar): lojistik/strateji anlatısı (çöl geçişi, kale ele geçirme); Hasan Sabbah açıklamasında 👇 çağrısı yoktu.
-- Ortalama izlenme süresi, tam izlenme oranı, For You oranı Metricool'dan boş döndü — değerlendirilemedi.
+## Bizim performans (izlenme / beğeni / paylaşım)
+- En iyi: Tutankhamun Neden Öldü (8 Ara) 417/6/0 · Zümrüdüanka–Kaf Dağı (6 Ara) 298/5/0 · Fatih'in Gizemli Sonu (9 Ara) 297/13/0 (en çok beğeni)
+- Sonra: Kanuni–Zigetvar 296/5 · Deli Dumrul 288/7 · Timur 222/3 · Babür 221/3 · Herculaneum 196/3 · Yavuz–Sina 138/2
+- En kötü: Alparslan–Romen Diyojen (7 Ara) 87/4/0 · Hasan Sabbah–Alamut (3 Ara) 107/5/0
+- Titanik (12 Ara) 8 izlenme: ~2 günlük, değerlendirmek için erken. Karakoncolos (13 Ara) analitikte henüz yok.
+- İyilerin ortak noktası: "nasıl öldü / kaza mı suikast mı" türü ölüm gizemi + mitoloji; açıklamada 👇 yorum çağrısı var.
+- Kötülerin ortak noktası: ikisi de Selçuklu siyasi/askeri konu; ikisinde de 👇 yorum çağrısı YOK. Alparslan TikTok'a ~20:28 (TR) düşmüş, diğerleri ~18:00.
+- 12 videonun hepsinde paylaşım 0. Ort. izlenme süresi / tam izlenme / Sizin İçin oranı Metricool'dan boş geldi.
 
 ## Paylaşılamayan günler
-- 14 günde 7 gün TikTok'a video GİTMEDİ: 24–30 Kasım.
-- 4'ü 'account limit' hatası (24, 26, 29, 30 Kas); 25, 27, 28 Kas için planlanmış gönderi kaydı bile yok.
-- 1–6 Aralık her gün yayınlandı (limit ay başında sıfırlandı).
+- 1 gün: 30 Kasım (Bamsı Beyrek) — Metricool "account limit" hatası. 1–13 Aralık arasında hata yok.
 
 ## Rakip / trend bulguları
-- Türkçe tarih/gizem TikTok hesaplarına dair güvenilir, rakamlı kaynak bulunamadı (4 aramada yalnız genel listeler çıktı); rakip karşılaştırması yapılamadı.
-- Türk sitelerinde öne çıkan tarih kısa video başlıkları tek bir şaşırtıcı iddiaya dayanıyor (ör. "Tek tokatla at deviren delibaşlar").
-- Algoritma (Hootsuite Kas 2026, ttcalculator, Micky Weis): TikTok giderek arama motoru gibi çalışıyor; açıklama metni aramada indeksleniyor; izlenme süresi/tamamlama beğeniden önemli; video önce takipçilerde test ediliyor; 15+ hashtag spam sinyali.
-- TikTok Next 2026 raporu: "Curiosity Detours" — kullanıcılar merak tavşan deliklerine giriyor; gizem/tarih formatına uygun.
-- Bu hafta Türkiye'de trend olan belirli bir tarih konusu kaynaklarda bulunamadı.
+- Türkçe tarih/gizem TikTok hesapları için rakamlı, güvenilir kaynak bulunamadı. Tek örnek (Türkiye Gazetesi): "tarihinmikrofonu",
+  Osmanlı'da tartışmalı konuları açıklayan videolar + kaynak tanıtımı serisiyle ~16 günde ~16 bin takipçi (platform/tarih net değil).
+- Algoritma (Hootsuite, 17 Kas 2026): aranabilir içerik (TikTok SEO), ilk 3 saniyede kanca, belli bir topluluğa hitap öne çıkıyor.
+- Bazı yazılar izlenme süresi/tamamlamanın önemini ve YZ içeriğinin daha az kayırılabileceğini öne sürüyor (teyitsiz). Videolarımız "YZ içeriği" etiketli.
+- Yeni videonun önce takipçilere test edildiği iddiası var (resmî teyit yok). Ağu–Eyl 2026'da resmî büyük değişiklik bildirilmedi (SocialPilot).
+- Türkiye'de bu hafta trend olan tarih konusu: somut veri bulunamadı.
 
 ## TikTok'a özel 3 öneri
-1. Kasım'da ay sonu limiti 7 günü yedi; Aralık'ta paylaşım sayısını izleyin, limit dolarsa o günlerin videosunu TikTok uygulamasından elle yükleyin (ücretsiz).
-2. Başlık ve açıklamanın ilk cümlesine aranacak kelimeleri koyun (kişi + olay + yıl, ör. "Kanuni Zigetvar 1566 ölüm"); hashtag sayısını 5'te tutun.
-3. 14 günde yorum ve paylaşım sıfır: soruyu videonun sonunda sesli ve iki seçenekli sorun; ölüm/son anlar temalı konulara ağırlık verin (en iyi 3 videonun ortak noktası).
+1. Başlıkta "X nasıl öldü? / kaza mı suikast mı?" soru kalıbını kullan; en iyi 3 videodan 2'si bu kalıpta.
+2. Her açıklamada 👇 yorum çağrısını koru; paylaşım 0 olduğu için "bilmeyen arkadaşına gönder" çağrısı dene.
+3. Açıklamanın ilk satırına aranan ifadeyi yaz (ör. "Fatih Sultan Mehmed nasıl öldü") — TikTok aramasından trafik için.
 
-## TikTok'ta işe yarayacak 5 konu
-- Osmanlı | Fatih Sultan Mehmed'in 1481'deki ani ölümü ve zehirlenme şüphesi
-- Selçuklu ve erken Türk | Malazgirt'te esir düşen İmparator Romen Diyojen'in Alparslan tarafından serbest bırakılması (1071)
-- İlk Türk devletleri ve Orta Asya | Orhun Yazıtları'nın 1889'da bulunuşu ve Thomsen'in 1893'te çözmesi
-- Türk mitolojisi ve destanları | Ergenekon'dan demir dağı eriterek çıkış (efsane)
-- Dünya gizemleri | Dyatlov Geçidi'nde dokuz dağcının ölümü (1959)
+## 5 konu önerisi
+- Osmanlı | Sultan Abdülaziz'in şüpheli ölümü (1876)
+- Selçuklu ve erken Türk | Nizamülmülk suikastı ve Melikşah'ın ani ölümü (1092)
+- İlk Türk devletleri ve Orta Asya | Attila'nın düğün gecesi ölümü (453)
+- Türk mitolojisi ve destanları | Basat'ın Tepegöz'ü yenmesi (efsane)
+- Dünya gizemleri | Dyatlov Geçidi olayı (1959)

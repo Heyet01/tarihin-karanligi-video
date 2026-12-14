@@ -1,37 +1,38 @@
-# Instagram Araştırması — 7 Aralık 2026
-Kaynak: Metricool (23 Kas–7 Ara, 20 Reels döndü) + 4 web araması.
+# Instagram Araştırması — 14 Aralık 2026 (Pzt)
+Kaynak: Metricool brand 7067413, Reels, 30.11–14.12.2026 (21 Reels). Metricool saatleri UTC görünüyor.
 
-## Bizim performans
-En iyi 3:
-- Bamsı Beyrek'in esareti (30 Kas) — 1.599 izl., ort. 14,9 sn, ilk 3 sn %49,6, 5 kaydetme
-- Urban'ın Şahi topu (23 Kas) — 982 izl., 6,9 sn, %41,3
-- Hunların Avrupa'ya girişi (26 Kas) — 380 izl., 8,2 sn, %41,7
-En kötü 3:
-- Rasputin neden öldürülemedi (30 Kas) — 81 izl., 6,2 sn, %44,3
-- Tutankamon laneti (29 Kas) — 89 izl., 4,4 sn, %29,5
-- Deli Dumrul (2 Ara) — 123 izl., 4,2 sn, %34,6
-1.000+ alan Reels: 1/20 (Bamsı Beyrek). 300+ alan: 5/20.
-Ortak noktalar: en iyi 5'in (Bamsı, Urban, Hunlar, Zümrüdüanka, Kanuni) hepsi Türk tarihi/mitolojisi ve ilk 3 sn oranı %41+. En kötüler ağırlıkla yabancı/dünya konuları, ort. izlenme süresi 4–6 sn.
-Geçmiş bulguya düzeltme: büyük isim tek başına yetmiyor (Rasputin, Tutankamon en dipte). %38+ ilk 3 sn oranı da yetmiyor: 10 Reels %38'i geçti, sadece 1'i 1.000'e ulaştı; fark yaratan ort. izlenme süresi (Bamsı 14,9 sn).
-Paylaşım zayıf: 20 Reels'te toplam 3 paylaşım, 12 kaydetme.
-Not: Viking Reels'i 19,8 sn ort. süre aldı ama 150 izlenmede kaldı.
+## En iyi 3 Reels
+1. Bamsı Beyrek'in esareti (30.11) — 1.603 izlenme, ort. 14,9 sn, ilk 3 sn oranı %49,6, 5 kaydetme
+2. Zümrüdüanka / Kaf Dağı (06.12) — 1.252 izlenme, 8,1 sn, %52,0, 8 kaydetme
+3. Kanuni'nin Zigetvar'daki kalbi (01.12) — 316 izlenme, 7,4 sn, %44,3
+Ortak: 2'si Türk mitolojisi/destan; hepsi %44+ ilk 3 sn ve 7+ sn ort. izleme; tanıdık isim + somut tuhaf olay.
+
+## En kötü 3 Reels
+1. Fatih'in gizemli sonu (09.12) — 9 izlenme, 4,3 sn, %44,4 → büyük isim ve iyi orana rağmen 9: yayın/dağıtım sorunu olabilir, kontrol edilmeli
+2. Yapay zekâ / Herculaneum parşömenleri (10.12) — 34 izlenme, 5,9 sn, %32,3 (az bilinen yer adı)
+3. Rasputin (30.11) — 82 izlenme, 6,1 sn, %43,7; başlıkta yazım hatası "Raspotin"
+
+## Sayılar
+- 1.000+ izlenme: 21 Reels'ten 2'si (ikisi de mitoloji/destan).
+- %38 kuralı bu dönemde yetmedi: %38+ olan 13 Reels'ten 11'i 9–316 izlenmede kaldı; 1.000+ alan ikisi %49,6+.
+- En uzun ort. izleme: Vikingler/Amerika 19,2 sn ama 154 izlenme (izlenme süresi tek başına yetmiyor).
+- Paylaşım toplamı 1 (Napolyon). Kaydetme 14; 13'ü iki hit'ten. "Gönder" CTA'sı paylaşım getirmiyor.
+- 6 Aralık'tan beri günde 1 Reels görünüyor (akşam slotu yok); açıklama "Her gün 2" → "Her gün yeni" olmuş.
 
 ## Rakip / trend bulguları
-- Reels algoritması 2026: DM ile gönderim, izlenme süresi/tamamlama ve özgünlük ana sinyaller; başka platform filigranı ve kopya içerik cezalandırılıyor (que.es, Haz 2026).
-- "Senin Algoritman" kontrolü: kullanıcı konu seçip Reels akışını yönlendiriyor; konunun net etiketlenmesi önem kazandı.
-- Reels izlenmelerinin %55+'ı takip etmeyenlerden geliyor; 1.000+ takipçili hesaplar Trial Reels ile takipçi dışına test yapabiliyor.
-- Türk tarih hesaplarında askeri/siyasi olaylar ve Türk tarihi ön planda (DergiPark; @tarihselmizah, @mizahsentarih, @avartarih incelemesi).
-- #osmanlı: ~2M gönderi, rekabet çok yüksek; #osmanlıtarihi, #osmanlıdevleti daha niş.
-- Bu hafta Türkiye gündeminde öne çıkan belirgin bir tarih konusu bulunamadı.
+- Türk tarih hesapları (@tarihselmizah, @mizahsentarih, @avartarih) üzerine DergiPark çalışması: askeri-siyasi olaylar, Türk tarihi ve yakın Batı tarihi baskın; sosyal/kültürel konular az. Bu haftaya ait rakip Reels verisi ücretsiz aramayla bulunamadı.
+- Algoritma: Mosseri'nin adını koyduğu sinyaller izlenme süresi, erişim başına beğeni, erişim başına DM gönderimi. Takip etmeyenlere dağıtımda paylaşım/DM ve özgünlük öne çıkıyor; repost/filigranlı içerik cezalı.
+- "Your Algorithm" konu kontrolleri Reels → Keşfet → ana akışa yayıldı: net niş (tarih/gizem) tutarlılığı önemli. Hashtag üst sınırı 5 (biz 5 kullanıyoruz, uygun).
+- Gündem: bu haftaya özgü bir tarih konusu bulunamadı; son haftaların haberlerinde Sivas'ta Hitit keşfi, "Napolyon şifresi çözüldü", Göbeklitepe kuzey kazısı var.
 
 ## Instagram'a özel 3 öneri
-1. Paylaşımı artır: açıklamadaki "gönder" çağrısı çalışmıyor; videonun son 2 sn'sine ekran yazısıyla somut çağrı ("Bunu tarih meraklısı arkadaşına at").
-2. Türk tarihi/destan ağırlığını artır; dünya konularında Türk bağlantısı olanları seç (Urban → Fatih gibi).
-3. Hashtag'de #osmanlı yanına niş etiket (#osmanlıtarihi, #dedekorkut, #türkmitolojisi); takipçi 1.000'i geçtiyse Trial Reels dene.
+1. Mitoloji/destan oranını artır; "kahraman + tuhaf sınav" kalıbı iki hit'i de verdi.
+2. İlk 3 saniyede hedef %50: soruyu değil, en tuhaf somut detayı ilk cümlede ver.
+3. Paylaşım ≈0: CTA'yı videonun içine (son 2 sn) taşı ("bunu bilmeyen arkadaşına gönder"); başlık yazım kontrolü ekle.
 
-## Instagram için 5 konu önerisi
-Osmanlı | Fatih'in gemileri karadan Haliç'e yürütmesi (1453)
-Selçuklu ve erken Türk | Sultan Sencer'in Oğuzlara esir düşüp yıllarca tutsak kalması (1153)
-İlk Türk devletleri ve Orta Asya | Bilge Kağan'ın kendi buyruğu tarafından zehirlenmesi (734)
-Türk mitolojisi ve destanları | Ergenekon'da demir dağı eritip çıkış (efsane)
-Dünya gizemleri | Dyatlov Geçidi'nde dokuz dağcının gizemli ölümü (1959)
+## 5 konu önerisi
+Türk mitolojisi ve destanları | Basat Tepegöz'ü Nasıl Yendi? (efsane)
+Osmanlı | Kösem Sultan'ın Sarayda Boğularak Öldürülmesi
+İlk Türk devletleri ve Orta Asya | Attila'nın Düğün Gecesindeki Ani Ölümü
+Dünya gizemleri | Dyatlov Geçidi: Çadırını İçeriden Kesip Kaçan 9 Dağcı
+Türk mitolojisi ve destanları | Ergenekon'dan Demir Dağı Eriterek Çıkış (efsane)

@@ -1,40 +1,33 @@
-# YouTube Araştırması — 2026-12-07
-Kaynak: YouTube API (son 16 yükleme, 07.12 08:48 itibarıyla), insights.txt (2026-11-16), stats_history.json, web araması.
+# YouTube Araştırması — 14 Aralık 2026
+Kaynak: son 16 yükleme (2–13 Ara, YouTube API, 14 Ara 08:48 TR), stats_history.json, insights.txt (07 Ara), web.
 
-## Bizim son videolarımız (29.11–06.12)
-En iyi 3:
-- Ayn Calut'ta Moğolları Durduran Türk Sırrı — 918 izlenme (02.12, öğlen)
-- Yavuz Sina Çölünü Nasıl Geçti? — 454 (04.12, öğlen)
-- Timur'u Durduran Gizemli Kış — 362 (05.12, öğlen)
-Ortak nokta: hepsi Türk/İslam hükümdarı + askeri sefer/zafer, hepsi öğlen yayını, başlıkta "nasıl/durduran" merak kalıbı.
-En kötü 3 (en az 2 günlük olanlar):
-- Piramitleri Kim İnşa Etti? — 0 izlenme (03.12 akşam; yayın/görünürlük sorunu olabilir, kontrol edilmeli)
-- Moctezuma'nın Kayıp Hazinesi Nereye Gitti? — 140 (01.12 akşam)
-- Vikinglerin Amerika'daki Gizli İzi — 141 (05.12 akşam)
-Ortak nokta: hepsi dünya/yabancı konu ve akşam yayını. (Zümrüdüanka/Kaf Dağı 1 günde 13 izlenme, henüz erken.)
-Yayın saati: öğlen videoları ort. ~380, akşam videoları ort. ~150 izlenme (son 15 video, 1 günlük hariç).
-Haftalık: 23–29 Kasım haftasında yalnız 6 yükleme, 8 kaçırılan yayın; haftalık izlenme 985 (önceki hafta 2312). Abone 77.
-Mitoloji (Deli Dumrul 204, Bamsı Beyrek 165) orta seviyede.
-Not: kJXYYs2d4hI oynatma listesinde var ama istatistik dönmedi (gizli/planlı olabilir).
+## Bizim durum
+- Hafta 07 Ara: 3538 izlenme, ort 253, medyan 198, abone 84 (önceki hafta 77). Öğle ort 334.4, akşam ort 143.8.
+- En iyi 3: Titanik'in Görmezden Gelinen Son Uyarısı 593 · Yavuz Sina Çölünü Nasıl Geçti? 456 (13 beğeni) · Timur'u Durduran Gizemli Kış 372
+- En kötü 3: Piramitleri Kim İnşa Etti? 0 · Tutankhamun Neden Öldü? 4 · Karakoncolos Efsanesi 11 (henüz 1 günlük)
+- İyilerin ortak noktası: somut olay + tanınmış isim + fiziksel engel/uyarı (çöl, kış, buzdağı); hepsi öğle yüklemesi.
+- Kötülerin ortak noktası: aşırı işlenmiş genel dünya klasikleri (piramit, firavun), soru başlığı ama yeni açı yok.
+- DİKKAT: 6–13 Ara arası YouTube'da sadece 12:00 videoları var; 19:00 videosu görünmüyor. Bir video (kJXYYs2d4hI) yayın tarihi olmadan listede (özel/zamanlanmış olabilir).
+- Her videoda yorum sayısı 1 (muhtemelen otomatik yorum) — yorumu etkileşim sinyali sayma.
 
-## Rakiplerde tutan konu ve başlık kalıpları (insights.txt)
-- Dağdan oyulmuş yapılar 12.8x; sular çekilince çıkan tarih (Halfeti) 3.9x.
-- Padişahların bilinmeyen kişisel yönleri (Yıldırım Bayezid 5.6x).
-- "Bildiğiniz yanlış" / ezber bozan (Napolyon kısa mıydı 2.8x); karanlık/lanetli eser (Şeytan mı yazdı 5.0x).
-- Tutmayan: sıradan ders bilgisi ("Askerlik kaç yıldı" 1.0x), zorlama benzetmeler.
-- Kalıplar: "Bu Yapı İnşa Edilmedi, ... Çıkarıldı!", "[Hükümdar]'ın Kimsenin Bilmediği ...", "[Olay] Hakkında Bildiğiniz En Büyük Yalan".
+## Rakiplerde tutan (insights 07 Ara)
+- Konular: Anadolu mekan gizemleri, hükümdarların acımasız/tuhaf kararları, tesadüfi keşifler, korkutucu dini/mitolojik figürler, gündelik nesnelerin tarihi.
+- Örnek çarpanlar: Van Gölü'nün Dibi 23.2x, Isdal Kadını 20.7x, Pijamanın tarihi 14.8x, Kaleyi silahı denemek için vuran kral 8.1x, Pamukkale Cehennem Kapısı 5.5x.
+- Kalıplar: "[Mekan]: İçine Giren Ölüyordu", "[Süre] Yıldır Çözülemeyen Gizem: ... Nasıl Oldu?", "Sırf ... Denemek İçin ... Yapan Hükümdar", seri "1. Bölüm" formatı.
 
-## YouTube güncel (web)
-- Kaynaklara göre Shorts algoritması yeni yüklemelere (tazelik) ve aramaya daha fazla ağırlık veriyor; yeniden yüklenen/özgün olmayan içeriğin erişimi düşürülüyor.
+## Algoritma (web)
+- 1 Eki 2026: YouTube, Shorts önerisinde özgün içeriği öne alıp yeniden yükleme/derleme kanallarının erişimini azaltacağını duyurdu (TeamYouTube).
+- Analist iddiası (YouTube doğrulamadı): ~28–30 günden eski Shorts'a gösterim belirgin düşüyor → tazelik önemli.
+- Shorts'ta tamamlanma ve tekrar izleme öne çıkıyor; memnuniyet sinyalleri (anket, geri dönüş) ağırlık kazanıyor (3. parti blog).
 
 ## YouTube'a özel 3 öneri
-1. Türk hükümdarı/sefer konularını öğlen slotuna koy; dünya konularını akşama koyacaksan "ezber bozan" açıyla seç.
-2. Başlığa aranabilir özel isim + soru/merak ekle (ör. "Yavuz ... Nasıl Geçti?"); tazelik nedeniyle günde 2 yayını aksatma.
-3. 0 izlenmeli "Piramitler" videosunun durumunu kontrol et; her videoda özgün anlatım/görsel kullan (tekrar içerik cezası).
+1. 19:00 akışını kontrol et: 6 Ara'dan beri YouTube'a akşam videosu düşmüyor; akşam ort zaten öğlenin yarısı altında — güçlü konuları öğleye koy.
+2. Başlık formülü: "[Türk hükümdarı] + [somut engel/uyarı] + Nasıl/Neden" (Yavuz-Sina, Timur-Kış kalıbı). Piramit/Tutankhamun gibi doymuş konulara ya özgün açı ver ya hiç girme.
+3. Özgünlük + tazelik: AI seslendirme/görsel şablonunu her videoda farklılaştır, ilk 2 sn'de rakam/tehlike ver, sonu başa bağlanan döngüyle bitir (tekrar izleme).
 
-## YouTube için 5 konu önerisi
-Osmanlı | Yıldırım Bayezid'in Ankara Savaşı'ndan önceki kararları ve Timur'a mektupları
-Selçuklu ve erken Türk | Malazgirt'te Alparslan'ın esir Romen Diyojen'e davranışı
-İlk Türk devletleri ve Orta Asya | Bilge Kağan'ın Orhun Yazıtları'ndaki Türk milletine uyarısı
-Dünya gizemleri | İznik Gölü'nde sular altından çıkan bazilika
-Türk mitolojisi ve destanları | Ergenekon'da demir dağın eritilmesi (efsane)
+## 5 konu önerisi
+Osmanlı | IV. Murad'ın 1633 kahve ve tütün yasağı: kılık değiştirip gece devriyesi
+Selçuklu ve erken Türk | 1243 Kösedağ: Anadolu Selçuklu'yu Moğollara teslim eden tek gün
+İlk Türk devletleri ve Orta Asya | Mete Han'ın ıslıklı okları ve babası Tumen'e darbe (MÖ 209)
+Türk mitolojisi ve destanları | Erlik Han: yeraltının karanlık hükümdarı (efsane)
+Dünya gizemleri | Hierapolis Cehennem Kapısı: içine giren hayvanları öldüren gaz çukuru

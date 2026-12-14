@@ -1,29 +1,31 @@
-# Görüntü Direktörü Raporu — 7 Aralık 2026
-Kaynak: render.py + prompts.py (GitHub main), Metricool IG Reels 23 Kas–7 Ara (20 Reels), bugünkü youtube/instagram/tiktok.md, 3 web araması. Videoların kendisi izlenemedi; değerlendirme kod ve kurallar üzerinden, hangi videonun hangi görünümle (arsiv/sinema/belge, V2) çıktığı bilinmiyor.
+# Görüntü Direktörü Raporu — 14 Aralık 2026
+Kaynak: render.py + prompts.py (GitHub, 14 Ara), research/*.md, Metricool IG Reels 30.11–14.12 (21 Reels), 3 web araması. Video dosyalarına erişim YOK: görüntü yorumları koddan çıkarıldı, kareler görülmedi.
 
-## Veri (IG ilk 3 sn sonrası izleme oranı, IGRE28)
-- Yüksek: Bamsı Beyrek %49,6 (1.599), Zümrüdüanka %46,7 (337), Kanuni %44,4 (315), Truva %44,3, Rasputin %44,3 (ama 81 izl.)
-- Düşük: Moctezuma %22,7, Hasan Sabbah %25,7, Tutankamon %29,5, Yavuz %30,0, Napolyon %30,5. 20 Reels ort. ≈ %38.
-- Yorum: düşük olanların çoğu çöl/kum/kale/taş gibi tek tonlu sahneler (WARM sarı-kahve) olabilir; görmeden kesin değil, sadece hipotez.
+## Mevcut sistem — güçlü yanlar
+- Her sahnede 2 görsel (ALT_SHOTS) + 4 kamera hareketi + ortada tek karede değişim: ~10 farklı kare, durağan değil.
+- Karaoke altyazı (Oswald Bold 74px, 7px siyah kontur, konuşulan kelime sarı, en çok 3 kelime) ekranın %58,5'inde: platform UI'sinin dışında, önerilen "~%60 merkez" bandında.
+- 3 görünüm (arsiv/sinema/belge) dönüşümlü: şablon tekrarı azaltılıyor. Yer/dönem kartı 2. sahnede.
 
-## Mevcut sistemin güçlü yanları
-- Her 3-5 sn görüntü değişiyor + her sahnenin ortasında 2. çekim (yakın plan/kuş bakışı/alt açı): ritim iyi.
-- Karaoke altyazı: en fazla 3 kelime, Oswald Bold 74px, siyah kontur 7px, konuşulan kelime sarı; ekran ortasının biraz altında (H*0,585), platform arayüzünün üstünde. Okunurluk kurallara uygun.
-- 2 kelimelik dev kapak yazısı (168px) + arkasında karartma; yer/dönem kartı 2. sahnede; ilerleme çizgisi.
-- Yüzsüz buzlu cam siluet kuralı: gerçek yüz/telif riski yok, kanala özgü imza.
+## Zayıf yanlar (kod kanıtlı)
+- İLK KARE KARANLIK: V2 kapalıysa 1. sahne `begin = 1 - ease(lt/0.25)` ile kararmış başlar (t=0'da parlaklık %15) + kapak scrim'i ortayı %55 daha karartır. Akış içinde ilk kare neredeyse siyah görünür. (V2 açıksa sorun yok; hangi modun yayında olduğu koddan anlaşılmıyor.)
+- prompts.py 1. sahneye "ortada karanlık sade boşluk" istiyor; bu, en çarpıcı kareyi boş/karanlık bir merkeze dönüştürüyor (kapak yazısı zaten scrim'le okunuyor).
+- STYLE metni hem "red classified stamp mark… parchment" hem "no text, no letters" istiyor: model sahte yazı/damga üretebilir; damga zaten render'da ekleniyor (çift damga riski).
+- Tüm insanlar "buzlu cam silüet": her videoda aynı görsel imza → YouTube'un Ekim 2026 özgünlük vurgusu ve izleyici yorgunluğu açısından risk.
+- Çıkış 720x1280; kaynak görseller 768x1344 (Pollinations) / 576x1024 (Horde). 1080p değil, telefonda yumuşak görünebilir.
+- Video sonu başa bağlanmıyor (son kare ≠ ilk kare); döngü/tekrar izleme fırsatı kaçıyor.
 
-## Zayıf yanlar
-- V2 kapalıyken 1. sahne SİYAHTAN açılıyor (ilk ~0,25 sn parlaklık %15'ten başlıyor) ve kapak karartması üstüne vinyet+parşömen+%82 doygunluk geliyor: ilk kare akışta karanlık/soluk görünür. İlk 3 sn kaybının en olası görsel sebebi.
-- Eski STYLE promptu "red classified stamp mark" istiyor ama aynı promptta "no text" diyor; yapay zekâ bozuk sahte yazı üretebilir, üstelik render zaten GİZLİ damgasını kendisi basıyor (çift damga).
-- Görseller 768x1344 (Horde yedeğinde 576x1024) üretilip büyütülüyor; Horde'a düşen videolarda bulanıklık olası.
-- Altyazı + kapak + damga + rozet + bilgi kartı ilk 3 sn'de üst üste: kalabalık.
+## Performans (IG Reels, izlenme / ilk 3 sn sonrası izleme %)
+- Yüksek: Zümrüdüanka 1252/%52,0 · Bamsı Beyrek 1603/%49,6 · Babür 135/%46,6 · Truva 164/%44,7
+- Düşük: Moctezuma 142/%22,5 · Alamut 137/%26,4 · Yavuz 160/%29,6 · Napolyon 185/%30,3 · Herculaneum 34/%32,3
+- Sonuç: 1000+ alan iki video %49,6+ ilk 3 sn; ortalama ~%39. İlk 3 sn sorunu yaygın → ilk kare/kanca en büyük kaldıraç. Hit'ler mitolojik figür/yaratık (tek net özne); düşükler kale/çöl/parşömen gibi geniş sahneler. Görselleri göremediğim için bu ilişki varsayımdır.
 
-## Rakip/trend kalıpları (web, genel rehberler)
-- İlk kare tek, net, yüksek kontrastlı bir nesne/siluet; açılışta siyah ekran veya fade yok, ilk karede hareket.
-- Altyazıda 2-3 kelime, kalın sans-serif, vurgulu kelime renkli; alt %20 ve sağ kenar (butonlar) boş bırakılmalı.
-- Tarih Shorts'larında harita/el yazması/nesne yakın çekimi araya serpiştirmek karışıklığı azaltıyor (prompts.py zaten istiyor).
+## Rakiplerde/trendde tutan görsel kalıplar (web)
+- İlk kare bağlamsız anlaşılmalı: "sonucu göster, hazırlığı değil" — tek şaşırtıcı nesne/figür, hareket halinde (vidIQ).
+- Döngü: son kare ilk kareye akarsa izleyici farkında olmadan 2-3 kez izliyor; Shorts izlenme süresini ödüllendiriyor.
+- Altyazı: kelime kelime vurgulu kalın sans-serif standart; alt %15 ve sağ %10 kaçınılmalı (bizim yerleşim uygun).
+- Ücretsiz araç: Pollinations artık anahtar istiyor (gen.pollinations.ai); anonim uç büyük ölçüde kapalı — Horde yedeği kritik.
 
-## Öneriler (hepsi ücretsiz, kullanıcı onayı gerekir)
-1. İlk kareyi aydınlat — render.py, frame döngüsü (begin = 1 - ease(lt/0.25) satırı): si==0 için begin=0 yap (V2'deki gibi tam parlaklıkla başla), kapak karartmasını 0,55'ten ~0,40'a indir. Neden: ilk karenin siyah/soluk olması kaydırmaya davetiye. Beklenen etki: IG ilk 3 sn oranı %38 ortalamadan %42+ bandına.
-2. Sahte damgayı prompttan çıkar — render.py STYLE: "red classified stamp mark partially visible at the frame edge" ifadesini sil, "subtle aged parchment texture" kalsın. Neden: "no text" ile çelişiyor, bozuk yazı + çift damga riski. Etki: daha temiz, daha az "yapay zekâ" görünen kare.
-3. İlk sahnede renk kontrastı kuralı — prompts.py SYS kural 8'e ekle: "İlk sahne color_mode COLD veya karanlık arka planda tek parlak nesne (meşale, altın, kılıç, mühür) olsun; düz kum/taş tonlu geniş plan kullanma." Neden: düşük oranlı videoların çoğu tek tonlu sıcak sahne şüphesi; kontrastlı tek odak akışta göz durdurur. Etki: 1 hafta dene, IGRE28'i önceki haftayla karşılaştır.
+## Öneriler (hepsi ücretsiz, kullanıcı onayıyla)
+1. İlk kareyi aydınlat — render.py, frame döngüsü: `si == 0` için `begin = 0` (kararmadan başla), kapak scrim'ini 0.55→0.35 yap. Neden: kaydırma akışında ilk kare siyaha yakın. Beklenen etki: IG ilk 3 sn oranı %39 ortalamadan %45+'ya.
+2. Kanca görselini tek net özneye çevir — prompts.py USR son cümlesi: "ortasında karanlık sade boşluk" yerine "tek, yakın, net özne (figür/yaratık/nesne) üst-orta bölgede, alt yarı sade"; render.py STYLE'dan "red classified stamp mark… parchment texture" çıkar (damga render'da var). Neden: hit'ler tek özneli mitolojik sahneler; sahte yazı riski. Beklenen etki: daha net kapak, daha az görsel bozukluk.
+3. Döngü kapanışı — render.py: son sahnenin son ~0,4 sn'sinde 1. sahne görselini (imgs[0]) aynı kamera açısıyla göster. Neden: son kare ilk kareye bağlanınca tekrar izleme artar; prompts.py zaten son soruyu ilk cümleye bağlıyor. Beklenen etki: ort. izleme süresi ve YouTube'da tekrar izleme artışı.

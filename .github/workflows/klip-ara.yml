@@ -1,0 +1,33 @@
+name: Klip Arama Testi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commons klip aramasi
+        run: |
+          python - <<'PY'
+          import json, clips
+          for q in ("ocean waves", "candle flame", "smoke", "clouds timelapse", "fire flames"):
+              d = clips._get({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+                              "gsrsearch": f"{q} filetype:video", "gsrlimit": 25, "prop": "videoinfo",
+                              "viprop": "url|size|mediatype|extmetadata|derivatives",
+                              "viextmetadatafilter": "LicenseShortName|License"})
+              pages = (d.get("query") or {}).get("pages", {})
+              print("=====", q, "pages:", len(pages), "keys:", list(d.keys()))
+              if "error" in d or "warnings" in d:
+                  print(json.dumps({k: d.get(k) for k in ("error", "warnings")})[:600])
+              for p in list(pages.values())[:8]:
+                  vi = (p.get("videoinfo") or [{}])[0]
+                  m = vi.get("extmetadata") or {}
+                  print(" ", p.get("title", "")[:60], "| keys:", sorted(vi.keys())[:12], "| lic:",
+                        (m.get("LicenseShortName") or {}).get("value"), "/", (m.get("License") or {}).get("value"),
+                        "| dur:", vi.get("duration"), "| h:", vi.get("height"),
+                        "| der:", [x.get("src", "")[-30:] for x in (vi.get("derivatives") or [])][:3])
+              print("  search() ->", clips.search(q, set()))
+          PY

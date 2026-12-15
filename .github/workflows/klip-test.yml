@@ -1,0 +1,72 @@
+name: Klip Testi
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Istege bagli konu"
+        required: false
+        default: ""
+      category:
+        description: "Konunun kategorisi"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: klip-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kurulum
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy pillow edge-tts fonttools piper-tts
+          mkdir -p assets
+          F="ofl/oswald/Oswald%5Bwght%5D.ttf"
+          curl -fsSL --retry 5 --retry-delay 6 -o /tmp/Oswald.ttf "https://github.com/google/fonts/raw/main/$F" || curl -fsSL --retry 5 --retry-delay 6 -o /tmp/Oswald.ttf "https://cdn.jsdelivr.net/gh/google/fonts@main/$F"
+          fonttools varLib.instancer /tmp/Oswald.ttf wght=700 -q -o assets/Oswald-Bold.ttf
+
+      - name: Ayni senaryo ile iki video (A normal, B klipli)
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          MAKE_TOKEN: ${{ secrets.MAKE_TOKEN }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HORDE_API_KEY: ${{ secrets.HORDE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STYLE_V2: "1"
+          TOPIC: ${{ github.event.inputs.topic }}
+          CATEGORY: ${{ github.event.inputs.category }}
+          USE_EDGE: "1"
+          TTS_PITCH: "+0Hz"
+          TTS_RATE: "+14%"
+        run: |
+          python patch_klip.py
+          python klip_test.py
+
+      - name: Sonuclari klip-test dalina koy (yayinlanmaz)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          API="https://api.github.com/repos/${{ github.repository }}"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          ACC="Accept: application/vnd.github+json"
+          curl -sf -H "$AUTH" -H "$ACC" "$API/git/ref/heads/klip-test" > /dev/null || \
+            curl -sf -H "$AUTH" -H "$ACC" -X POST "$API/git/refs" -d "{\"ref\":\"refs/heads/klip-test\",\"sha\":\"$GITHUB_SHA\"}" > /dev/null
+          for f in out/test/*; do
+            n=$(basename "$f")
+            SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/$n?ref=klip-test" | jq -r '.sha // empty')
+            base64 -w0 "$f" > /tmp/b64
+            jq -n --rawfile c /tmp/b64 --arg s "$SHA" --arg m "Klip testi $n" \
+              '{message: $m, content: $c, branch: "klip-test"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/put.json
+            curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/$n" --data @/tmp/put.json > /dev/null && echo "yuklendi: $n"
+          done

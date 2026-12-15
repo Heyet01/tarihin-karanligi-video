@@ -1,0 +1,91 @@
+{
+ "topic": "Fatih Sultan Mehmet gemileri karadan yürüterek Haliç'e indirdi (1453)",
+ "title": "Haliç'e Karadan İnen Gizli Donanma ⛵",
+ "clips": [],
+ "a": {
+  "duration": 24.44,
+  "cameras": [
+   "PUSH",
+   "DRIFT",
+   "ORBIT",
+   "RISE",
+   "PUSH",
+   "DRIFT"
+  ],
+  "images_ok": 5,
+  "scenes": 6,
+  "look": "parlak",
+  "alt_ok": 5,
+  "clips": 0,
+  "last_start": 19.298,
+  "starts": [
+   0.0,
+   3.082,
+   7.556,
+   11.286,
+   15.28,
+   19.298
+  ],
+  "ig_mb": 14.43,
+  "yt_mb": 4.3
+ },
+ "b": {
+  "duration": 24.44,
+  "cameras": [
+   "PUSH",
+   "DRIFT",
+   "ORBIT",
+   "RISE",
+   "PUSH",
+   "DRIFT"
+  ],
+  "images_ok": 6,
+  "scenes": 6,
+  "look": "parlak",
+  "alt_ok": 5,
+  "clips": 0,
+  "last_start": 19.298,
+  "starts": [
+   0.0,
+   3.082,
+   7.556,
+   11.286,
+   15.28,
+   19.298
+  ],
+  "ig_mb": 14.43,
+  "yt_mb": 4.3
+ },
+ "scenes": [
+  {
+   "text": "Kadırgalar karada nasıl yol aldı?",
+   "scene": "A massive Ottoman war galley resting on heavy wooden rollers in a dense foggy forest at night, dark dramatic center left open for text, moonlight edge lighting.",
+   "clip": false
+  },
+  {
+   "text": "Fatih Sultan Mehmed, Haliç'i kapatan zincire takıldı.",
+   "scene": "Massive rusted iron chain stretched across dark sea water, connecting ancient stone fortress towers, cold misty night, realistic weathered metal texture.",
+   "clip": false
+  },
+  {
+   "text": "Gizli bir emirle yüzlerce kütük yağlandı.",
+   "scene": "Detailed macro shot of timber logs coated in thick glistening animal fat and tallow under warm flickering torchlight, smoke drifting across the ground.",
+   "clip": false
+  },
+  {
+   "text": "Onlarca gemi dik yamaçlardan karadan yürütüldü.",
+   "scene": "Faceless translucent silhouettes of soldiers straining on thick hemp ropes, hauling a giant warship over a steep muddy ridge beneath starry night sky.",
+   "clip": false
+  },
+  {
+   "text": "Şafakta donanmayı Haliç'te gören Bizans sarsıldı.",
+   "scene": "High vantage point from Byzantine stone ramparts at dawn, golden sunrise illuminating dozens of Ottoman galleys afloat inside the calm inlet waters.",
+   "clip": false
+  },
+  {
+   "text": "Sence bu hamle askeri deha mı, çaresizlik mi?",
+   "scene": "A medieval battle map of Constantinople on an aged wooden table, marked with tactical ship routes across land, dramatic single candle illumination.",
+   "clip": false
+  }
+ ]
+}

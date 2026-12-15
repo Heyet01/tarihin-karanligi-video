@@ -5,6 +5,7 @@ whose English scene description matches a clip theme. Any failure just leaves th
 """
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -12,6 +13,10 @@ from pathlib import Path
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "TarihinKaranligiBot/1.0 (https://github.com/Heyet01/tarihin-karanligi-video)"
 FREE = ("public domain", "cc0", "pd-", "pdm")
+# skip diagrams, gadgets, satellite pictures, renders and old films: not atmospheric footage
+BAD = ("alarm", "detector", "display", "laser", "cira", "satellite", "label", "map", "diagram", "render",
+       "blender", "simulation", "animation", "princess", "film", "movie", "trailer", "flameless", "march",
+       "protest", "news", "interview", "lecture", "game", "logo", "chart", "dispersion", "aftermath")
 
 # (words in the scene description, Commons search)
 THEMES = [
@@ -37,11 +42,24 @@ def log(*a):
     print(*a, flush=True)
 
 
-def _get(params, timeout=30):
+def _get(params, timeout=30, tries=4):
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last = None
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            if "error" in data:
+                raise RuntimeError(str(data["error"])[:200])
+            if (data.get("query") or {}).get("pages"):
+                return data
+            last = "empty result"
+        except Exception as e:  # noqa: BLE001
+            last = e
+        log(f"  commons try {k + 1}: {last}")
+        time.sleep(4 + 6 * k)
+    return {}
 
 
 def theme_for(desc):
@@ -58,7 +76,11 @@ def search(query, used):
                  "viprop": "url|size|mediatype|extmetadata|derivatives",
                  "viextmetadatafilter": "LicenseShortName|License"})
     best = []
-    for page in (data.get("query") or {}).get("pages", {}).values():
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 999))
+    for page in pages:
+        title = page.get("title", "")
+        if any(b in title.lower() for b in BAD):
+            continue
         for vi in page.get("videoinfo") or []:
             meta = vi.get("extmetadata") or {}
             lic = " ".join(str((meta.get(k) or {}).get("value", "")) for k in ("LicenseShortName", "License")).lower()
@@ -78,8 +100,10 @@ def search(query, used):
             if not url or url in used:
                 continue
             h = int(vi.get("height") or 0)
-            best.append((h >= 480, -abs(dur - 12) if dur else -99, url, page.get("title", "")))
-    best.sort(reverse=True)
+            good = h >= 720 and (not dur or 5 <= dur <= 180)
+            # good quality first, then Commons' own relevance order
+            best.append((0 if good else (1 if h >= 480 else 2), page.get("index", 999), url, title))
+    best.sort()
     return best[0] if best else None
 
 

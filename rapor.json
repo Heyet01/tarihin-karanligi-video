@@ -1,9 +1,20 @@
 {
  "topic": "Fatih Sultan Mehmet gemileri karadan yürüterek Haliç'e indirdi (1453)",
- "title": "Haliç'e Karadan İnen Gizli Donanma ⛵",
- "clips": [],
+ "title": "Fatih Gemileri Karadan Nasıl Yürüttü? ⚔️",
+ "clips": [
+  {
+   "scene": 2,
+   "query": "ocean waves",
+   "file": "File:Ocean surface waves 09.ogv"
+  },
+  {
+   "scene": 3,
+   "query": "ocean waves",
+   "file": "File:Ocean surface waves 06.ogv"
+  }
+ ],
  "a": {
-  "duration": 24.44,
+  "duration": 22.37,
   "cameras": [
    "PUSH",
    "DRIFT",
@@ -15,22 +26,22 @@
   "images_ok": 5,
   "scenes": 6,
   "look": "parlak",
-  "alt_ok": 5,
+  "alt_ok": 6,
   "clips": 0,
-  "last_start": 19.298,
+  "last_start": 17.882,
   "starts": [
    0.0,
-   3.082,
-   7.556,
-   11.286,
-   15.28,
-   19.298
+   3.418,
+   7.004,
+   10.638,
+   14.248,
+   17.882
   ],
-  "ig_mb": 14.43,
-  "yt_mb": 4.3
+  "ig_mb": 13.25,
+  "yt_mb": 4.29
  },
  "b": {
-  "duration": 24.44,
+  "duration": 22.37,
   "cameras": [
    "PUSH",
    "DRIFT",
@@ -42,49 +53,49 @@
   "images_ok": 6,
   "scenes": 6,
   "look": "parlak",
-  "alt_ok": 5,
-  "clips": 0,
-  "last_start": 19.298,
+  "alt_ok": 6,
+  "clips": 2,
+  "last_start": 17.882,
   "starts": [
    0.0,
-   3.082,
-   7.556,
-   11.286,
-   15.28,
-   19.298
+   3.418,
+   7.004,
+   10.638,
+   14.248,
+   17.882
   ],
-  "ig_mb": 14.43,
-  "yt_mb": 4.3
+  "ig_mb": 13.19,
+  "yt_mb": 4.26
  },
  "scenes": [
   {
-   "text": "Kadırgalar karada nasıl yol aldı?",
-   "scene": "A massive Ottoman war galley resting on heavy wooden rollers in a dense foggy forest at night, dark dramatic center left open for text, moonlight edge lighting.",
+   "text": "Fatih gemileri karadan nasıl yürüttü?",
+   "scene": "Cinematic wide angle of massive wooden Ottoman war galleys resting on greased logs over a hillside at night, torchlight reflections, dark empty space in center for text.",
    "clip": false
   },
   {
-   "text": "Fatih Sultan Mehmed, Haliç'i kapatan zincire takıldı.",
-   "scene": "Massive rusted iron chain stretched across dark sea water, connecting ancient stone fortress towers, cold misty night, realistic weathered metal texture.",
+   "text": "Bin dört yüz elli üçte İstanbul kuşatıldı.",
+   "scene": "Silhouette of ancient Constantinople sea walls under a moody overcast sky, dramatic mist and golden sunset light reflecting on water.",
+   "clip": true
+  },
+  {
+   "text": "Haliç'e çekilen dev zincir engeli durdurdu.",
+   "scene": "Close-up of massive heavy rusted iron chain links stretching across dark blue sea water, dramatic cinematic cold lighting.",
+   "clip": true
+  },
+  {
+   "text": "Genç sultan ahşap kızaklar inşa ettirdi.",
+   "scene": "Shadowy faceless silhouettes of builders working on greased wooden log tracks in a dense forest at dusk, flickering warm torches.",
    "clip": false
   },
   {
-   "text": "Gizli bir emirle yüzlerce kütük yağlandı.",
-   "scene": "Detailed macro shot of timber logs coated in thick glistening animal fat and tallow under warm flickering torchlight, smoke drifting across the ground.",
+   "text": "Bir gecede onlarca gemi suyla buluştu.",
+   "scene": "Dramatic morning shot of Ottoman galleys sliding into the mist-covered waters of the Golden Horn bay at dawn, epic scale.",
    "clip": false
   },
   {
-   "text": "Onlarca gemi dik yamaçlardan karadan yürütüldü.",
-   "scene": "Faceless translucent silhouettes of soldiers straining on thick hemp ropes, hauling a giant warship over a steep muddy ridge beneath starry night sky.",
-   "clip": false
-  },
-  {
-   "text": "Şafakta donanmayı Haliç'te gören Bizans sarsıldı.",
-   "scene": "High vantage point from Byzantine stone ramparts at dawn, golden sunrise illuminating dozens of Ottoman galleys afloat inside the calm inlet waters.",
-   "clip": false
-  },
-  {
-   "text": "Sence bu hamle askeri deha mı, çaresizlik mi?",
-   "scene": "A medieval battle map of Constantinople on an aged wooden table, marked with tactical ship routes across land, dramatic single candle illumination.",
+   "text": "Bu hamle dâhice miydi, çılgınca mı?",
+   "scene": "Cinematic silhouette of a young Ottoman sultan on horseback overlooking the Bosphorus shoreline at sunrise, majestic view.",
    "clip": false
   }
  ]

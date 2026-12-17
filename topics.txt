@@ -108,3 +108,17 @@ Dünya gizemleri | 1304 Stirling Kalesi: Teslim olan kaleyi sırf yeni mancını
 
 # Trend avcısı ekledi 2026-12-17
 Dünya gizemleri | Kekova açıklarında bulunan 4700 yıllık dünyanın en eski gemi batığı
+
+# Claude ekledi 2026-12-17 (kullanici onayi: haftada 3 mitoloji)
+Türk mitolojisi ve destanları | Asena: Göktürkleri doğuran dişi kurt (efsane)
+Türk mitolojisi ve destanları | Oğuz Kağan: Doğduğu gün konuşup çiğ et isteyen kağan (efsane)
+Türk mitolojisi ve destanları | Alkarısı: Lohusa kadınlara musallat olduğuna inanılan varlık (efsane)
+Türk mitolojisi ve destanları | Umay Ana: Bebekleri koruyan Türk tanrıçası (efsane)
+Türk mitolojisi ve destanları | Tulpar: Türk mitolojisinin kanatlı atı (efsane)
+Türk mitolojisi ve destanları | Kızıl Elma: Türklerin yüzyıllarca peşinden koştuğu hedef (efsane)
+Türk mitolojisi ve destanları | Manas Destanı: Dünyanın en uzun destanı ve kahramanı Manas
+Türk mitolojisi ve destanları | Göç Destanı: Uygurların kutsal kayayı parçalayınca başlayan felaketler (efsane)
+Türk mitolojisi ve destanları | Alp Er Tunga'nın ölümü ve Turan'ın yası (efsane)
+Türk mitolojisi ve destanları | Bay Ülgen: Gökyüzünün katlarında oturan iyilik tanrısı (efsane)
+Türk mitolojisi ve destanları | Yer-Su: Eski Türklerin dağlara ve sulara tapınması (efsane)
+Türk mitolojisi ve destanları | Dede Korkut'tan Salur Kazan'ın evinin yağmalanması (efsane)

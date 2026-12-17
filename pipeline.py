@@ -86,11 +86,16 @@ def plan(state, now):
     used = set(state.get("used", []))
     fresh = [p for p in pool if p[1] not in used] or pool
     last_cat = state.get("last_category")
-    # every other video is a world mystery (best performers), the rest rotate through Turkish history
-    world = [p for p in fresh if p[0] == WORLD]
-    if world and last_cat != WORLD:
-        return {"category": WORLD, "topic": random.choice(world)[1], "part": 0}
-    turkish = [p for p in fresh if p[0] != WORLD] or fresh
+    # Haftalik plan (2026-12-17, kullanici onayi): mitoloji/destan en cok tutan tur.
+    # Sali/Persembe/Cumartesi mitoloji, Carsamba/Pazar dunya gizemi, Pazartesi/Cuma diger Turk tarihi.
+    MYTH = "Türk mitolojisi ve destanları"
+    day_cat = {1: MYTH, 3: MYTH, 5: MYTH, 2: WORLD, 6: WORLD}.get(now.weekday())
+    if day_cat:
+        pick = [p for p in fresh if p[0] == day_cat]
+        if pick:
+            return {"category": day_cat, "topic": random.choice(pick)[1], "part": 0}
+    turkish = ([p for p in fresh if p[0] not in (WORLD, MYTH)]
+               or [p for p in fresh if p[0] != WORLD] or fresh)
     other = [p for p in turkish if p[0] != last_cat] or turkish
     # balanced rotation: prefer the category used least recently
     recent_cats = state.get("recent_categories", [])

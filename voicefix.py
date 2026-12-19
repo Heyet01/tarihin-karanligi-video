@@ -107,7 +107,7 @@ def proofread(texts, log):
               "dokunma. Sadece aynı uzunlukta bir JSON string listesi döndür.\n\n" + json.dumps(texts, ensure_ascii=False))
     body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}).encode()
-    for model in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+    for model in ("gemini-flash-latest", "gemini-flash-lite-latest", "gemini-flash-latest"):  # 3. deneme (2026-12-19)
         try:
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -205,7 +205,12 @@ def install(r):
     def render(job, *a, **kw):
         try:
             scenes = [sc for sc in job.get("scenes", []) if isinstance(sc, dict) and sc.get("text")]
-            fixed = proofread([fix_bin(sc["text"]) for sc in scenes], log)
+            cover = str(job.get("cover_text") or "").strip()   # kapak yazisi da kontrol edilsin (2026-12-19)
+            fixed = proofread(([cover] if cover else []) + [fix_bin(sc["text"]) for sc in scenes], log)
+            if cover:
+                c, fixed = fixed[0], fixed[1:]
+                if c.strip() and len(c.split()) <= 4:
+                    job["cover_text"] = c.strip()
             for sc, t in zip(scenes, fixed):
                 sc["text"] = t
         except Exception as e:  # noqa: BLE001

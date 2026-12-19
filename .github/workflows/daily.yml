@@ -27,7 +27,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     environment:
       name: github-pages
     steps:
@@ -75,6 +75,9 @@ jobs:
           # Ses: Microsoft normal ses (B ornegi; kullanici secti 2026-12-09, TikTok yorumlari); engellenirse Piper'a duser
           # Gorsel: bedava Horde ayni anda cok istegi reddediyor (429); 2 paralel istek (2026-12-17)
           IMAGE_WORKERS: "2"
+          # Gorsel: Horde sirasi yavas; bekleme 15 -> 25 dk, ek (ikinci) gorseller kapali, once ana sahneler gelsin (2026-12-19)
+          IMAGE_BUDGET: "1500"
+          ALT_IMAGES: "0"
           USE_EDGE: "1"
           TTS_PITCH: "+0Hz"
           TTS_RATE: "+14%"

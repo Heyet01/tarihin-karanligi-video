@@ -1,13 +1,13 @@
-# Trend avcısı — 2026-12-17
+# Trend avcısı — 2026-12-19
 
 Eklenen konu (1):
-- Dünya gizemleri | Kekova açıklarında bulunan 4700 yıllık dünyanın en eski gemi batığı
+- Dünya gizemleri | Sulawesi mağarasındaki 67.800 yıllık el izi: insanlığın bilinen en eski resmi
 
 Neden güncel:
-- Archaeology Magazine'in 9 Aralık 2026'da açıkladığı "2026'nın en önemli 10 arkeolojik keşfi" listesinde 5. sırada; Türk basını bu hafta geniş yer verdi.
-- Ekim 2026'da Kültür ve Turizm Bakanlığı duyurdu; Al Jazeera, NTV, Euronews haberleştirdi.
+- Aralık 2026 yıl sonu "2026'nın en büyük arkeolojik keşifleri" listelerinde (thearchaeologist.org, 14 Aralık) öne çıkıyor; History.com ve Archaeology Magazine de yıl sonu listelerini bu hafta yayımladı.
 
-Elenenler: Mevlana'nın ölüm yıldönümü (17 Aralık, Şeb-i Arus) — havuzda zaten Mevlana konusu var.
-Luksor'daki Teti-Nefer mezarı — tek kaynak, doğrulanamadı.
+Elenenler: Luksor'daki Teti-Nefer mezarı (13 Aralık) — yine tek kaynak, doğrulanamadı.
+Sefertepe merdiveni ve Sivas Hitit tabletleri — az bilinen yer adı. Kekova — havuzda zaten var.
+Bu haftanın Türk tarihi yıldönümleri — uygun/siyasetsiz güçlü konu çıkmadı.
 
-Kaynak türü: haber siteleri (Türk ve uluslararası), arkeoloji dergisi yıl sonu listesi.
+Kaynak türü: arkeoloji siteleri ve dergilerin yıl sonu listeleri, Türk haber siteleri.

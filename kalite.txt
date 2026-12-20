@@ -1,5 +1,5 @@
-tarih: 2026-12-20 22:53 (TR)
+tarih: 2026-12-21 00:05 (TR)
 kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
-run: 50672143307
-render: {"duration": 22.08, "images_ok": "buzzy"}
-baslik: Ergenekon: Demir Dağı Eriten Türkler ve Bozkurt 🐺
+run: 50679724110
+render: {"duration": 20.06, "images_ok": "buzzy"}
+baslik: Oğuz Kağan Halkına Seslendi: Güneş Bayrağımız Olsun ☀️

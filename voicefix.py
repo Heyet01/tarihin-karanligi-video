@@ -94,12 +94,18 @@ def voice_prep(text):
     return s
 
 
-def proofread(texts, log):
+def proofread(texts, log, spoken=True):
     """Ask Gemini to correct spelling / grammar / invented words without changing meaning or length."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key or not texts:
         return texts
-    prompt = ("Aşağıdaki JSON listesindeki Türkçe cümleler bir tarih videosunda seslendirilecek. Her cümleyi "
+    if not spoken:   # baslik/aciklama: sadece yazim duzeltme (2026-12-20)
+        prompt = ("Aşağıdaki JSON listesindeki Türkçe metinler bir tarih videosunun başlığı ve açıklaması. Sadece "
+                  "Türkçe yazım hatalarını düzelt: bitişik/ayrı yazım (örn. günyüzüne -> gün yüzüne), yanlış ekler, "
+                  "harf hataları. Anlamı, emojileri, soru işaretlerini ve sayıları DEĞİŞTİRME; doğru olana dokunma. "
+                  "Sadece aynı uzunlukta bir JSON string listesi döndür.\n\n" + json.dumps(texts, ensure_ascii=False))
+    else:
+        prompt = ("Aşağıdaki JSON listesindeki Türkçe cümleler bir tarih videosunda seslendirilecek. Her cümleyi "
               "Türkçe yazım ve dil bilgisi açısından düzelt: uydurma veya yanlış türetilmiş kelimeleri doğru, "
               "yaygın Türkçe kelimelerle değiştir (örn. şüphelilukla -> şüpheyle), yanlış ekleri düzelt, "
               "sayıları ve yılları doğru şekilde yazıyla yaz (örn. 1237 -> bin iki yüz otuz yedi). Anlamı, "
@@ -112,7 +118,7 @@ def proofread(texts, log):
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:  # 90 -> 120 (2026-12-20)
                 out = json.loads(resp.read())
             fixed = json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
             if not (isinstance(fixed, list) and len(fixed) == len(texts)
@@ -213,6 +219,16 @@ def install(r):
                     job["cover_text"] = c.strip()
             for sc, t in zip(scenes, fixed):
                 sc["text"] = t
+            # baslik ve aciklamanin yazi kismi da yazim kontrolunden gecsin (2026-12-20)
+            desc = str(job.get("description") or "")
+            head, sep, tail = desc.partition("\n\n#")
+            title = str(job.get("title") or "").strip()
+            if title and head.strip():
+                fx = proofread([title, head.strip()], log, spoken=False)
+                if fx[0].strip() and len(fx[0]) <= 95:
+                    job["title"] = fx[0].strip()
+                if fx[1].strip():
+                    job["description"] = fx[1].strip() + sep + tail
         except Exception as e:  # noqa: BLE001
             log("  text fix skipped:", e)
         return orig_render(job, *a, **kw)

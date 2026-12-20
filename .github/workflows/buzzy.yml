@@ -34,6 +34,10 @@ on:
         description: "Her kaydin Turkce metni ('|' ile ayrilmis, altyazi icin)"
         required: false
         default: ""
+      onizleme:
+        description: "1 ise sadece izleme sayfasina koyar, YouTube/Instagram/TikTok'a GONDERMEZ"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -104,6 +108,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Make'e haber ver (yayinla)
+        if: inputs.onizleme != '1'
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           MAKE_TOKEN: ${{ secrets.MAKE_TOKEN }}
@@ -119,6 +124,7 @@ jobs:
           curl -sS -X POST "$MAKE_WEBHOOK_URL" -H "Content-Type: application/json" --data @/tmp/payload.json
 
       - name: TikTok bilgisini kaydet
+        if: inputs.onizleme != '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -135,7 +141,7 @@ jobs:
           curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/tiktok.json" --data @/tmp/tt.json > /dev/null && echo "tiktok.json kaydedildi"
 
       - name: Kalite ozetini kaydet
-        if: always()
+        if: always() && inputs.onizleme != '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

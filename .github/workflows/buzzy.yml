@@ -34,6 +34,10 @@ on:
         description: "Her kaydin Turkce metni ('|' ile ayrilmis, altyazi icin)"
         required: false
         default: ""
+      konusan:
+        description: "1 ise karakter videoda kendisi konusuyor (ses videonun icinde); kayitlar sadece altyazi icin"
+        required: false
+        default: "0"
       onizleme:
         description: "1 ise sadece izleme sayfasina koyar, YouTube/Instagram/TikTok'a GONDERMEZ"
         required: false
@@ -77,6 +81,7 @@ jobs:
           COVER_TEXT: ${{ inputs.cover_text }}
           AUDIO_URLS: ${{ inputs.audio_urls }}
           CAPTIONS: ${{ inputs.captions }}
+          KONUSAN: ${{ inputs.konusan }}
         run: python buzzy_publish.py
 
       - uses: actions/configure-pages@v5

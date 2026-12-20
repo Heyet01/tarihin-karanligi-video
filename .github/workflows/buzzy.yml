@@ -26,6 +26,14 @@ on:
         description: "Kapak yazisi"
         required: false
         default: ""
+      audio_urls:
+        description: "Turk seslendirme kayitlari (buzzy.now mp3/wav, virgulle, sirayla)"
+        required: false
+        default: ""
+      captions:
+        description: "Her kaydin Turkce metni ('|' ile ayrilmis, altyazi icin)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,7 +57,11 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          pip install -q numpy pillow
+          pip install -q numpy pillow fonttools
+          mkdir -p assets
+          F="ofl/oswald/Oswald%5Bwght%5D.ttf"
+          curl -fsSL --retry 5 --retry-delay 6 -o /tmp/Oswald.ttf "https://github.com/google/fonts/raw/main/$F" || curl -fsSL --retry 5 --retry-delay 6 -o /tmp/Oswald.ttf "https://cdn.jsdelivr.net/gh/google/fonts@main/$F" || true
+          [ -s /tmp/Oswald.ttf ] && fonttools varLib.instancer /tmp/Oswald.ttf wght=700 -q -o assets/Oswald-Bold.ttf || echo "Oswald yok, yedek yazi tipi kullanilacak"
 
       - name: Buzzy videosunu hazirla
         env:
@@ -59,6 +71,8 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           CATEGORY: ${{ inputs.category }}
           COVER_TEXT: ${{ inputs.cover_text }}
+          AUDIO_URLS: ${{ inputs.audio_urls }}
+          CAPTIONS: ${{ inputs.captions }}
         run: python buzzy_publish.py
 
       - uses: actions/configure-pages@v5

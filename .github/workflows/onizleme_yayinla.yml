@@ -1,0 +1,76 @@
+name: Onizlemeyi Yayinla
+
+# Buzzy onizlemesi (onizleme=1 ile sadece siteye konan video) kullanici begenince bunu yayinlar:
+# siteden meta.json okunur, Make'e yayin istegi gider, TikTok kaydi yazilir. (2026-12-21, kullanici onayi)
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Sitedeki video klasoru (or. 2026-12-21-b123)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kurulum
+        run: pip install -q numpy pillow
+
+      - name: Video bilgisini al
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          echo "$FOLDER" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}-b[0-9]+$' || { echo "gecersiz klasor"; exit 1; }
+          OWNER=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
+          BASE="https://$OWNER.github.io/${{ github.event.repository.name }}/$FOLDER"
+          mkdir -p out
+          curl -fsSL --retry 5 --retry-delay 6 "$BASE/meta.json" -o out/notify.json
+          jq -e '.action == "publish" and (.video_ig_url | length > 0)' out/notify.json > /dev/null
+          code=$(curl -s -o /dev/null -w "%{http_code}" -I "$(jq -r .video_ig_url out/notify.json)")
+          echo "video status: $code"; [ "$code" = "200" ] || exit 1
+          python - <<'PY'
+          import json
+          from pipeline import tiktok_caption, tr_now
+          m = json.load(open("out/notify.json", encoding="utf-8"))
+          t = {"date": tr_now().strftime("%Y-%m-%d"), "part": 0, "full": False, "title": m["title"][:90],
+               "caption": tiktok_caption(m["title"], m["description"]), "video_url": m["video_ig_url"],
+               "posted": False, "source": "buzzy"}
+          json.dump(t, open("out/tiktok.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          open("out/kalite.txt", "w", encoding="utf-8").write(
+              f"tarih: {tr_now().strftime('%Y-%m-%d %H:%M')} (TR)\nkaynak: BUZZY onizleme yayini (Turk seslendirme)\n"
+              f"render: {{\"duration\": {m.get('duration')}, \"images_ok\": \"buzzy\"}}\nbaslik: {m['title']}\n")
+          print("hazir:", m["title"])
+          PY
+
+      - name: Make'e haber ver (yayinla)
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          MAKE_TOKEN: ${{ secrets.MAKE_TOKEN }}
+        run: |
+          jq --arg t "$MAKE_TOKEN" '. + {token: $t}' out/notify.json > /tmp/payload.json
+          curl -sS -X POST "$MAKE_WEBHOOK_URL" -H "Content-Type: application/json" --data @/tmp/payload.json
+
+      - name: TikTok ve kalite kaydi
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          API="https://api.github.com/repos/${{ github.repository }}"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          ACC="Accept: application/vnd.github+json"
+          for f in tiktok.json kalite.txt; do
+            SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/$f?ref=state" | jq -r '.sha // empty')
+            jq -n --arg c "$(base64 -w0 out/$f)" --arg s "$SHA" --arg m "Onizleme yayini: $f" \
+              '{message: $m, content: $c, branch: "state"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/b.json
+            curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/$f" --data @/tmp/b.json > /dev/null && echo "$f kaydedildi"
+          done

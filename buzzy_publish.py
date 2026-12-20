@@ -97,8 +97,11 @@ def chunks(text, n=3):
     return [" ".join(w[i:i + n]) for i in range(0, len(w), n)] or [text]
 
 
-def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path):
-    """Buzzy goruntusu + Turk seslendirme + altyazi + kapak yazisi -> out_path. Sure (sn) doner."""
+def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusan=False):
+    """Buzzy goruntusu + Turk seslendirme + altyazi + kapak yazisi -> out_path. Sure (sn) doner.
+
+    konusan=True (2026-12-21): karakter videoda sesi kendisi dudak senkronuyla soyluyor; ses kayitlari
+    sadece altyazi zamanlamasi icin kullanilir, videonun kendi sesi aynen korunur (ustune ses eklenmez)."""
     vids = []
     for i, u in enumerate(audio_urls):
         a = download(u, workdir / f"ses{i}.audio", 5_000)
@@ -110,12 +113,12 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path):
             raise SystemExit(f"ses kaydi bos: {i + 1}")
         vids.append((wav, d))
     vdur = probe_duration(raw)
-    t, starts = 0.4, []
+    t, starts = (float(os.environ.get("KONUSAN_START", "0") or 0) if konusan else 0.4), []
     for _, d in vids:
         starts.append(t)
-        t += d + 0.35
+        t += d + (0.0 if konusan else 0.35)
     voice_end = starts[-1] + vids[-1][1]
-    total = round(max(vdur, voice_end + 0.9), 2)
+    total = round(vdur if konusan else max(vdur, voice_end + 0.9), 2)
     log("video", vdur, "sn | ses bitis", round(voice_end, 2), "sn | toplam", total)
 
     # altyazi parcalari: her kaydin metni 3'er kelimelik parcalara, sure harf sayisina gore paylastirilir
@@ -140,11 +143,12 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path):
         overlays.append((png, 0.0, 1.6, "(W-w)/2", "H*0.16"))
 
     inputs = ["-i", str(raw)]
-    for wav, _ in vids:
-        inputs += ["-i", str(wav)]
+    if not konusan:
+        for wav, _ in vids:
+            inputs += ["-i", str(wav)]
     for png, *_ in overlays:
         inputs += ["-i", str(png)]
-    nv = len(vids)
+    nv = 0 if konusan else len(vids)
     fc = []
     pad = max(0.0, total - vdur)
     v = "[0:v]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=30"
@@ -157,12 +161,19 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path):
         nxt = f"v{k + 1}"
         fc.append(f"[{cur}][{idx}:v]overlay=x={x}:y={y}:enable='between(t,{a:.2f},{b:.2f})'[{nxt}]")
         cur = nxt
-    for i, s in enumerate(starts):
-        ms = int(s * 1000)
-        fc.append(f"[{i + 1}:a]adelay={ms}|{ms},apad[a{i}]")
-    fc.append("".join(f"[a{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0:duration=longest,"
-              f"atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[voice]")
-    if has_audio(raw):
+    if konusan:
+        if not has_audio(raw):
+            raise SystemExit("konusan modda videonun kendi sesi yok")
+        fc.append(f"[0:a]aresample=48000,apad,atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.95[aout]")
+    else:
+        for i, st in enumerate(starts):
+            ms = int(st * 1000)
+            fc.append(f"[{i + 1}:a]adelay={ms}|{ms},apad[a{i}]")
+        fc.append("".join(f"[a{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0:duration=longest,"
+                  f"atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[voice]")
+    if konusan:
+        pass
+    elif has_audio(raw):
         fc.append("[voice]asplit=2[vo1][vo2]")
         fc.append(f"[0:a]aresample=48000,apad,atrim=0:{total},volume=0.30[bg]")
         fc.append("[bg][vo1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[bgd]")
@@ -205,7 +216,7 @@ def main():
     if audio_urls:
         work = OUT / "buzzy_work"
         work.mkdir(parents=True, exist_ok=True)
-        build_with_voice(raw, audio_urls, captions, cover, work, ig)
+        build_with_voice(raw, audio_urls, captions, cover, work, ig, konusan=os.environ.get("KONUSAN") == "1")
         log("Turkce seslendirme eklendi:", len(audio_urls), "kayit")
     else:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),

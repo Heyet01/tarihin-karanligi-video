@@ -1,9 +1,14 @@
-"""Buzzy videosunu yayina hazirlar (2026-12-20, kullanici onayi).
+"""Buzzy videosunu yayina hazirlar (2026-12-20, kullanici onayi; 2026-12-21 Turkce ses surumu).
 
 Buzzy Yapimcisi ajani videoyu Buzzy'de uretir, sonra buzzy.yml'i su girdilerle baslatir:
-VIDEO_URL (https://res-prod.buzzy.now/...mp4), TITLE, DESCRIPTION, TOPIC, CATEGORY, COVER_TEXT.
-Bu betik videoyu indirir, uyumlu mp4'e cevirir, kapak cikarir, state.json'u gunceller
-(boylece 12:00 videosu o gun atlanir) ve notify.json / tiktok.json yazar.
+VIDEO_URL (https://res-prod.buzzy.now/...mp4), TITLE, DESCRIPTION, TOPIC, CATEGORY, COVER_TEXT,
+AUDIO_URLS (virgulle ayrilmis Turk seslendirme kayitlari, sirayla) ve CAPTIONS ('|' ile ayrilmis,
+her kaydin Turkce metni; altyazi icin).
+
+2026-12-21: Buzzy'nin video modeli Turkceyi yabanci aksanla/yanlis okuyordu (kullanici geri bildirimi).
+Artik konusmalar Buzzy'nin ElevenLabs Turk sesleriyle ayri uretilir; bu betik videonun kendi sesini
+arka plan (ortam + muzik) olarak kisar, Turkce kayitlari ustune koyar, altyazi ve kapak yazisi ekler.
+Video, ses bitmeden biterse son kare uzatilir.
 """
 import json
 import os
@@ -28,6 +33,150 @@ def probe_duration(p):
         return 0.0
 
 
+AUDIO_RE = re.compile(r"^https://[a-z0-9.-]*buzzy\.now/[\w./%-]+\.(mp3|wav|m4a|aac)$")
+FONT_CANDIDATES = ["assets/Oswald-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+
+
+def download(url, path, minsize):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        path.write_bytes(r.read())
+    if path.stat().st_size < minsize:
+        raise SystemExit(f"indirilen dosya cok kucuk: {path.name}")
+    return path
+
+
+def has_audio(p):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                          "-of", "csv=p=0", str(p)], capture_output=True, text=True, timeout=60).stdout.strip()
+    return bool(out)
+
+
+def font(size):
+    from PIL import ImageFont
+    for f in FONT_CANDIDATES:
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    raise SystemExit("yazi tipi bulunamadi")
+
+
+def tr_upper(s):
+    return s.replace("i", "İ").replace("ı", "I").upper()
+
+
+def text_png(text, path, size, max_w=640, fill=(255, 255, 255, 255), stroke=7):
+    """Ortali, siyah konturlu yazi PNG'si (gerekirse iki satira boler)."""
+    from PIL import Image, ImageDraw
+    f = font(size)
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if f.getlength(t) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    while size > 30 and any(f.getlength(l) > max_w for l in lines):
+        size -= 4
+        f = font(size)
+    lh = int(size * 1.22)
+    wmax = int(max(f.getlength(l) for l in lines)) + 2 * stroke + 20
+    im = Image.new("RGBA", (wmax, lh * len(lines) + 2 * stroke + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, l in enumerate(lines):
+        x = (wmax - f.getlength(l)) / 2
+        d.text((x, 10 + stroke + i * lh), l, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+    im.save(path)
+    return im.size
+
+
+def chunks(text, n=3):
+    w = text.split()
+    return [" ".join(w[i:i + n]) for i in range(0, len(w), n)] or [text]
+
+
+def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path):
+    """Buzzy goruntusu + Turk seslendirme + altyazi + kapak yazisi -> out_path. Sure (sn) doner."""
+    vids = []
+    for i, u in enumerate(audio_urls):
+        a = download(u, workdir / f"ses{i}.audio", 5_000)
+        wav = workdir / f"ses{i}.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-ac", "1", "-ar", "48000", str(wav)],
+                       check=True, timeout=120)
+        d = probe_duration(wav)
+        if d < 0.5:
+            raise SystemExit(f"ses kaydi bos: {i + 1}")
+        vids.append((wav, d))
+    vdur = probe_duration(raw)
+    t, starts = 0.4, []
+    for _, d in vids:
+        starts.append(t)
+        t += d + 0.35
+    voice_end = starts[-1] + vids[-1][1]
+    total = round(max(vdur, voice_end + 0.9), 2)
+    log("video", vdur, "sn | ses bitis", round(voice_end, 2), "sn | toplam", total)
+
+    # altyazi parcalari: her kaydin metni 3'er kelimelik parcalara, sure harf sayisina gore paylastirilir
+    overlays = []
+    for i, (wav_d, cap) in enumerate(zip(vids, captions + [""] * len(vids))):
+        cap = (cap or "").strip()
+        if not cap:
+            continue
+        d, s = wav_d[1], starts[i]
+        parts = chunks(cap, 3)
+        weights = [max(len(p), 1) for p in parts]
+        tot, acc = sum(weights), s
+        for j, p in enumerate(parts):
+            seg = d * weights[j] / tot
+            png = workdir / f"alt{i}_{j}.png"
+            w, h = text_png(tr_upper(p), png, 66)
+            overlays.append((png, acc, acc + seg, "(W-w)/2", "H*0.70"))
+            acc += seg
+    if cover:
+        png = workdir / "kapak.png"
+        text_png(tr_upper(cover), png, 118, max_w=660, fill=(255, 214, 64, 255), stroke=9)
+        overlays.append((png, 0.0, 1.6, "(W-w)/2", "H*0.16"))
+
+    inputs = ["-i", str(raw)]
+    for wav, _ in vids:
+        inputs += ["-i", str(wav)]
+    for png, *_ in overlays:
+        inputs += ["-i", str(png)]
+    nv = len(vids)
+    fc = []
+    pad = max(0.0, total - vdur)
+    v = "[0:v]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=30"
+    if pad > 0.05:
+        v += f",tpad=stop_mode=clone:stop_duration={pad:.2f}"
+    fc.append(v + "[v0]")
+    cur = "v0"
+    for k, (png, a, b, x, y) in enumerate(overlays):
+        idx = 1 + nv + k
+        nxt = f"v{k + 1}"
+        fc.append(f"[{cur}][{idx}:v]overlay=x={x}:y={y}:enable='between(t,{a:.2f},{b:.2f})'[{nxt}]")
+        cur = nxt
+    for i, s in enumerate(starts):
+        ms = int(s * 1000)
+        fc.append(f"[{i + 1}:a]adelay={ms}|{ms},apad[a{i}]")
+    fc.append("".join(f"[a{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0:duration=longest,"
+              f"atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[voice]")
+    if has_audio(raw):
+        fc.append("[voice]asplit=2[vo1][vo2]")
+        fc.append(f"[0:a]aresample=48000,apad,atrim=0:{total},volume=0.30[bg]")
+        fc.append("[bg][vo1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[bgd]")
+        fc.append("[bgd][vo2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[aout]")
+    else:
+        fc.append("[voice]alimiter=limit=0.95[aout]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc),
+           "-map", f"[{cur}]", "-map", "[aout]", "-t", f"{total}",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000", "-movflags", "+faststart", str(out_path)]
+    subprocess.run(cmd, check=True, timeout=900)
+    return total
+
+
 def main():
     url = os.environ.get("VIDEO_URL", "").strip()
     if not re.match(r"^https://[a-z0-9.-]*buzzy\.now/[\w./%-]+\.mp4$", url):
@@ -44,19 +193,26 @@ def main():
     dest = site / folder
     dest.mkdir(parents=True, exist_ok=True)
     raw = OUT / "buzzy_raw.mp4"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        raw.write_bytes(r.read())
+    download(url, raw, 200_000)
     log("indirildi:", round(raw.stat().st_size / 1e6, 2), "MB")
-    if raw.stat().st_size < 200_000:
-        raise SystemExit("video cok kucuk, indirme hatali olabilir")
 
+    audio_urls = [u.strip() for u in os.environ.get("AUDIO_URLS", "").split(",") if u.strip()]
+    for u in audio_urls:
+        if not AUDIO_RE.match(u):
+            raise SystemExit("gecersiz ses adresi (sadece buzzy.now mp3/wav kabul edilir)")
+    captions = [c.strip() for c in os.environ.get("CAPTIONS", "").split("|")]
     ig = dest / "video_ig.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
-                    "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000", "-movflags", "+faststart", str(ig)],
-                   check=True, timeout=600)
+    if audio_urls:
+        work = OUT / "buzzy_work"
+        work.mkdir(parents=True, exist_ok=True)
+        build_with_voice(raw, audio_urls, captions, cover, work, ig)
+        log("Turkce seslendirme eklendi:", len(audio_urls), "kayit")
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
+                        "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000", "-movflags", "+faststart", str(ig)],
+                       check=True, timeout=600)
     (dest / "video_yt.mp4").write_bytes(ig.read_bytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(ig), "-frames:v", "1",
                     "-q:v", "3", str(dest / "cover.jpg")], check=True, timeout=120)
@@ -91,6 +247,7 @@ def main():
     (OUT / "notify.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     (OUT / "kalite.txt").write_text(
         f"tarih: {tr_now().strftime('%Y-%m-%d %H:%M')} (TR)\nkaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)\n"
+        f"ses: {'Turk seslendirme ' + str(len(audio_urls)) + ' kayit' if audio_urls else 'Buzzy videosunun kendi sesi'}\n"
         f"run: {run}\nrender: {{\"duration\": {dur}, \"images_ok\": \"buzzy\"}}\nbaslik: {title}\n", encoding="utf-8")
     log("hazir", base)
 

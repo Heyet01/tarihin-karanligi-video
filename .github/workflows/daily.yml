@@ -82,7 +82,9 @@ jobs:
           TTS_PITCH: "+0Hz"
           TTS_RATE: "+14%"
         # voicefix: Microsoft sesi engellenirse bedava Piper sesiyle devam eder
-        run: python -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')"
+        # cikti /tmp/run.log'a da yazilir: Kalite Kontrol ozeti icin (2026-12-20)
+        shell: bash   # bash -eo pipefail: tee hatayi gizlemesin
+        run: python -u -c "import render, voicefix, hookfix; voicefix.install(render); import runpy; runpy.run_path('pipeline.py', run_name='__main__')" 2>&1 | tee /tmp/run.log
 
       - uses: actions/configure-pages@v5
         if: steps.guard.outputs.skip != 'true'
@@ -147,6 +149,43 @@ jobs:
           jq -n --arg c "$(base64 -w0 out/tiktok.json)" --arg s "$SHA" \
             '{message: "TikTok bilgisi", content: $c, branch: "state"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/tt.json
           curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/tiktok.json" --data @/tmp/tt.json > /dev/null && echo "tiktok.json kaydedildi"
+
+      # Kalite Kontrol ajani logu Make yerine bu ozetten okur (gereksiz Make hata maili olmasin) (2026-12-20)
+      - name: Kalite ozetini kaydet
+        if: always() && steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          S1: ${{ secrets.MAKE_WEBHOOK_URL }}
+          S2: ${{ secrets.MAKE_TOKEN }}
+          S3: ${{ secrets.POLLINATIONS_TOKEN }}
+          S4: ${{ secrets.HORDE_API_KEY }}
+          S5: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -f /tmp/run.log ] || { echo "log yok"; exit 0; }
+          python3 - <<'PY'
+          import os, re, json, datetime
+          txt = open("/tmp/run.log", encoding="utf-8", errors="replace").read()
+          for k in ("S1", "S2", "S3", "S4", "S5"):
+              v = os.environ.get(k, "").strip()
+              if len(v) >= 6:
+                  txt = txt.replace(v, "***")
+          txt = re.sub(r"(key|token|apikey|api_key)=[^&\s\"']+", r"\1=***", txt, flags=re.I)
+          pat = re.compile(r"FALLBACK|images_ok|alt images|horde|pollinations|edge-tts|piper|proofread|dil duzeltme|text fix|"
+                           r"render:|job:|tts attempt|gemini|Traceback|Error|error|failed|duration|scene", re.I)
+          lines = [l[:400] for l in txt.splitlines() if pat.search(l)]
+          head = "tarih: " + (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M") + " (TR)\n"
+          head += "run: ${{ github.run_id }}  durum: ${{ job.status }}\n\n"
+          open("/tmp/kalite.txt", "w", encoding="utf-8").write(head + "\n".join(lines[-300:]) + "\n")
+          print(len(lines), "satir")
+          PY
+          API="https://api.github.com/repos/${{ github.repository }}"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          ACC="Accept: application/vnd.github+json"
+          SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/kalite.txt?ref=state" | jq -r '.sha // empty')
+          jq -n --arg c "$(base64 -w0 /tmp/kalite.txt)" --arg s "$SHA" \
+            '{message: "Kalite ozeti", content: $c, branch: "state"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/kq.json
+          curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/kalite.txt" --data @/tmp/kq.json > /dev/null && echo "kalite.txt kaydedildi"
 
       - name: Hata bildirimi
         if: failure()

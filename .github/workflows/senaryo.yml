@@ -1,0 +1,60 @@
+name: ChatGPT Senaryo
+
+# Buzzy Yapimcisi ajani her sabah bunu baslatir: ChatGPT gunun senaryosunu yazar,
+# state dalina senaryo.json ve gecmis.json kaydedilir. (2026-12-21, kullanici onayi)
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Kategori (bos birakilirsa haftalik plana gore)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: senaryo
+  cancel-in-progress: false
+
+jobs:
+  senaryo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gecmisi al
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/state/gecmis.json?t=$(date +%s)" -o gecmis.json || \
+            echo '[{"topic":"Ergenekon destanı"},{"topic":"Oğuz Kağan"},{"topic":"Alp Arslan Malazgirt"},{"topic":"Halfeti batık şehir"},{"topic":"Manas destanı"}]' > gecmis.json
+          python -c "import json;json.load(open('gecmis.json'))" || echo '[]' > gecmis.json
+
+      - name: ChatGPT senaryoyu yazsin
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CATEGORY: ${{ inputs.category }}
+          GECMIS: gecmis.json
+        run: |
+          [ -n "$OPENAI_API_KEY" ] || { mkdir -p out; echo "OPENAI_API_KEY secret'i yok" > out/error.txt; echo "OPENAI_API_KEY yok"; exit 1; }
+          python senaryo.py
+
+      - name: State dalina kaydet
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          API="https://api.github.com/repos/${{ github.repository }}"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          ACC="Accept: application/vnd.github+json"
+          if [ ! -f out/senaryo.json ]; then
+            jq -n --arg e "$(cat out/error.txt 2>/dev/null || echo bilinmeyen hata)" --arg d "$(TZ=Europe/Istanbul date +%F)" \
+              '{date: $d, error: $e}' > out/senaryo.json
+          fi
+          for f in senaryo.json gecmis.json; do
+            [ -f out/$f ] || continue
+            SHA=$(curl -s -H "$AUTH" -H "$ACC" "$API/contents/$f?ref=state" | jq -r '.sha // empty')
+            jq -n --arg c "$(base64 -w0 out/$f)" --arg s "$SHA" --arg m "ChatGPT senaryo: $f" \
+              '{message: $m, content: $c, branch: "state"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/b.json
+            curl -sf -H "$AUTH" -H "$ACC" -X PUT "$API/contents/$f" --data @/tmp/b.json > /dev/null && echo "$f kaydedildi"
+          done

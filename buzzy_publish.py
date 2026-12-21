@@ -229,6 +229,21 @@ def main():
     raw = OUT / "buzzy_raw.mp4"
     download(url, raw, 200_000)
     log("indirildi:", round(raw.stat().st_size / 1e6, 2), "MB")
+    try:
+        hiz = float(os.environ.get("HIZ", "1") or 1)
+    except ValueError:
+        hiz = 1.0
+    if 0.8 <= hiz <= 1.3 and abs(hiz - 1.0) > 0.01:  # 2026-12-22: konusma biraz hizli olsun (kullanici istegi)
+        fast = OUT / "buzzy_hizli.mp4"
+        if has_audio(raw):
+            fc = ["-filter_complex", f"[0:v]setpts=PTS/{hiz}[v];[0:a]atempo={hiz}[a]", "-map", "[v]", "-map", "[a]",
+                  "-c:a", "aac", "-b:a", "192k"]
+        else:
+            fc = ["-vf", f"setpts=PTS/{hiz}"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), *fc, "-c:v", "libx264", "-preset", "medium",
+                        "-crf", "17", "-pix_fmt", "yuv420p", str(fast)], check=True, timeout=600)
+        raw = fast
+        log("hiz uygulandi:", hiz)
 
     audio_urls = [u.strip() for u in os.environ.get("AUDIO_URLS", "").split(",") if u.strip()]
     for u in audio_urls:

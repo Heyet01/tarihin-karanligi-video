@@ -1,34 +1,45 @@
-# TikTok Araştırması — 14 Aralık 2026
-Kaynak: Metricool (brand 7067413) TikTok videoları 30 Kas–14 Ara + 4 web araması.
+# TikTok Araştırması — 21 Aralık 2026
+Kaynak: Metricool (brand 7067413), 7–21 Aralık. 12 videonun verisi var; Manas (19 Ara) ve Oğuz Kağan (21 Ara 00:17) henüz analitikte görünmüyor.
 
-## Bizim performans (izlenme / beğeni / paylaşım)
-- En iyi: Tutankhamun Neden Öldü (8 Ara) 417/6/0 · Zümrüdüanka–Kaf Dağı (6 Ara) 298/5/0 · Fatih'in Gizemli Sonu (9 Ara) 297/13/0 (en çok beğeni)
-- Sonra: Kanuni–Zigetvar 296/5 · Deli Dumrul 288/7 · Timur 222/3 · Babür 221/3 · Herculaneum 196/3 · Yavuz–Sina 138/2
-- En kötü: Alparslan–Romen Diyojen (7 Ara) 87/4/0 · Hasan Sabbah–Alamut (3 Ara) 107/5/0
-- Titanik (12 Ara) 8 izlenme: ~2 günlük, değerlendirmek için erken. Karakoncolos (13 Ara) analitikte henüz yok.
-- İyilerin ortak noktası: "nasıl öldü / kaza mı suikast mı" türü ölüm gizemi + mitoloji; açıklamada 👇 yorum çağrısı var.
-- Kötülerin ortak noktası: ikisi de Selçuklu siyasi/askeri konu; ikisinde de 👇 yorum çağrısı YOK. Alparslan TikTok'a ~20:28 (TR) düşmüş, diğerleri ~18:00.
-- 12 videonun hepsinde paylaşım 0. Ort. izlenme süresi / tam izlenme / Sizin İçin oranı Metricool'dan boş geldi.
+## Bizim performans (12 video, toplam 2.932 izlenme, ort. 244)
+- En iyi: Tutankhamun Neden Öldü? 469 | Kumran Mağarası Tomarları 464 | Fatih'in Gizemli Sonu 305 (13 beğeni, 2 yorum)
+- En kötü: Dyatlov Geçidi 79 | Alparslan Romen Diyojen'i Neden Bıraktı 89 | Alp Arslan'ı Öldüren Esir Komutan 170
+- İyilerin ortak noktası: başlık "neden/nasıl" sorusu + ölüm/sır vaadi; 2'si Dünya gizemi. Selçuklu konuları (Alparslan x2) en alttaki iki videodan birini ve üçüncüyü verdi.
+- Alparslan–Romen (89) ve Manas açıklamalarında 👇 yorum çağrısı yok.
+- Süre 22–26 sn; tamamlama oranı, ort. izlenme süresi, kaydetme, For You/Arama kaynağı: Metricool boş döndü (veri yok).
 
-## Paylaşılamayan günler
-- 1 gün: 30 Kasım (Bamsı Beyrek) — Metricool "account limit" hatası. 1–13 Aralık arasında hata yok.
+## Etkileşim oranı
+- (beğeni+yorum+paylaşım)/izlenme = 72/2.932 = %2,5. Hedef %8 → 5,5 puan geride; sektör ort. %6'nın da altında.
+- En yüksek oran: Dyatlov %5,0, Fatih %4,9, Alparslan–Romen %4,4 (düşük izlenmeli videolar). Toplam paylaşım: 0.
 
-## Rakip / trend bulguları
-- Türkçe tarih/gizem TikTok hesapları için rakamlı, güvenilir kaynak bulunamadı. Tek örnek (Türkiye Gazetesi): "tarihinmikrofonu",
-  Osmanlı'da tartışmalı konuları açıklayan videolar + kaynak tanıtımı serisiyle ~16 günde ~16 bin takipçi (platform/tarih net değil).
-- Algoritma (Hootsuite, 17 Kas 2026): aranabilir içerik (TikTok SEO), ilk 3 saniyede kanca, belli bir topluluğa hitap öne çıkıyor.
-- Bazı yazılar izlenme süresi/tamamlamanın önemini ve YZ içeriğinin daha az kayırılabileceğini öne sürüyor (teyitsiz). Videolarımız "YZ içeriği" etiketli.
-- Yeni videonun önce takipçilere test edildiği iddiası var (resmî teyit yok). Ağu–Eyl 2026'da resmî büyük değişiklik bildirilmedi (SocialPilot).
-- Türkiye'de bu hafta trend olan tarih konusu: somut veri bulunamadı.
+## Paylaşım aksaklığı
+- 'account limit' hatası: 0 (14 paylaşımın hepsi PUBLISHED).
+- 20 Aralık akşam slotu boş; o günün videosu (Oğuz Kağan) 21 Aralık 00:17'de çıktı → 1 gün gecikmeli.
+
+## Kontrol listesi
+1. İlk 3 sn kancası: veri yok (görüntü incelenemedi; başlıklar soru tipinde, bu iyi).
+2. Tamamlama oranı (%70+): veri yok (metrik boş); süre 22–26 sn kısa — iyi.
+3. İlk saat etkileşimi / 👇 sorusu: çoğunda iyi; 2 videoda eksik — zayıf.
+4. Hashtag: zayıf — 5 sabit etiket, #keşfet aşırı genel; trend etiketi yok.
+5. Trend ses: veri yok (kullanılıp kullanılmadığı bilinmiyor).
+6. Yeniden izleme/profil ziyareti: zayıf — sonda soru var ama seri hissi yok.
+7. Etkileşim oranı: zayıf — %2,5 (hedef %8).
+
+## Rakip/trend bulguları (4 arama; Türkçe rakip hesap verisi bulunamadı)
+- Algoritma 2026: arama (TikTok SEO), izlenme süresi/tutma ve niş topluluk uyumu öne çıkıyor; Aralık 2026 için doğrulanmış yeni değişiklik bulunamadı (Hootsuite, 17 Kas 2026).
+- Uzun, tartışma açan yorumlar kısa yorumlardan daha değerli sayılıyor (braverytechnology.com).
+- Türkçe örnek: YZ ile tarihî nesneyi "konuşturan" video (karadan yürütülen gemi) ilgi topladı (Onedio) — bizim Oğuz Kağan YZ canlandırmasıyla aynı yön.
 
 ## TikTok'a özel 3 öneri
-1. Başlıkta "X nasıl öldü? / kaza mı suikast mı?" soru kalıbını kullan; en iyi 3 videodan 2'si bu kalıpta.
-2. Her açıklamada 👇 yorum çağrısını koru; paylaşım 0 olduğu için "bilmeyen arkadaşına gönder" çağrısı dene.
-3. Açıklamanın ilk satırına aranan ifadeyi yaz (ör. "Fatih Sultan Mehmed nasıl öldü") — TikTok aramasından trafik için.
+1. Açıklamanın ilk satırına aranan anahtar kelime koy ("Tutankhamun ölüm nedeni" gibi); ekran yazısında da tekrarla.
+2. Hashtag 7'li karışım: #tarih #tarihinkaranligi + niş 2 (#türkmitolojisi/#dünyagizemleri) + konu 1 + geniş 2 (#bilgi #tarihsırları; trend etiketi haftalık TikTok Keşfet sayfasından seçilsin); #keşfet çıkarılsın.
+3. Seri hissi: "Gizemli Ölümler 1/3" gibi numaralı seri + sonda "2. bölüm yarın" + sabit 👇 iki seçenekli soru (A mı B mi). Trend ses: sadece TikTok Ticari Ses Kütüphanesi'nden, öneri olarak.
 
 ## 5 konu önerisi
-- Osmanlı | Sultan Abdülaziz'in şüpheli ölümü (1876)
-- Selçuklu ve erken Türk | Nizamülmülk suikastı ve Melikşah'ın ani ölümü (1092)
-- İlk Türk devletleri ve Orta Asya | Attila'nın düğün gecesi ölümü (453)
-- Türk mitolojisi ve destanları | Basat'ın Tepegöz'ü yenmesi (efsane)
-- Dünya gizemleri | Dyatlov Geçidi olayı (1959)
+- Dünya gizemleri | Mary Celeste: 1872’de mürettebatsız bulunan gemi
+- Osmanlı | II. Mahmud'un bir kez bile kartopu oynayamadığı kış hikâyesi
+- İlk Türk devletleri ve Orta Asya | Moğolistan'da bulunan Nomgon-2 yazıtı ve "Türk" adının eskiliği
+- Türk mitolojisi ve destanları | Ergenekon: demir dağın eritilmesi (efsane)
+- Selçuklu ve erken Türk | Dandanakan Savaşı: Selçukluların Gaznelileri yendiği gün
+
+Kaynaklar: blog.hootsuite.com/tiktok-algorithm/ · braverytechnology.com/tr/tiktok-pazarlama-stratejisi/ · onedio.com/genel-kultur/tarih/11

@@ -16,6 +16,8 @@ from pathlib import Path
 
 OUT = Path("out")
 MODELS = [m.strip() for m in os.environ.get("OPENAI_MODELS", "gpt-5,gpt-4.1,gpt-4o").split(",") if m.strip()]
+if os.environ.get("USE_CODEX") == "1":
+    MODELS = ["chatgpt-plus"]
 CATS = ["Osmanlı", "Selçuklu ve erken Türk", "İlk Türk devletleri ve Orta Asya",
         "Türk mitolojisi ve destanları", "Dünya gizemleri"]
 # Haftalik plan: pzt=0 ... paz=6
@@ -46,7 +48,34 @@ def log(*a):
     print(*a, flush=True)
 
 
+def ask_codex(messages):
+    """ChatGPT Plus hesabiyla (Codex CLI girisi) - API anahtari gerekmez."""
+    import subprocess, tempfile
+    parts = []
+    for m in messages:
+        role = {"system": "TALIMATLAR", "user": "ISTEK", "assistant": "SENIN ONCEKI CEVABIN"}[m["role"]]
+        parts.append(f"### {role}\n{m['content']}")
+    parts.append("Sadece gecerli tek bir JSON nesnesi yaz. Dosya okuma/yazma ya da komut calistirma yapma. Aciklama ekleme.")
+    prompt = "\n\n".join(parts)
+    wd = tempfile.mkdtemp()
+    outf = os.path.join(wd, "cevap.txt")
+    cmd = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "-s", "read-only", "-C", wd, "-o", outf]
+    if os.environ.get("CODEX_MODEL"):
+        cmd += ["-m", os.environ["CODEX_MODEL"]]
+    cmd.append("-")
+    r = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=600)
+    if r.returncode != 0 or not os.path.exists(outf):
+        raise RuntimeError("codex hata: " + (r.stderr or r.stdout)[-400:])
+    txt = open(outf, encoding="utf-8").read().strip()
+    m = re.search(r"\{.*\}", txt, re.S)
+    if not m:
+        raise RuntimeError("codex JSON vermedi: " + txt[:200])
+    return json.loads(m.group(0))
+
+
 def ask(model, messages):
+    if model == "chatgpt-plus":
+        return ask_codex(messages)
     body = {"model": model, "messages": messages, "response_format": {"type": "json_object"}}
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],

@@ -1,6 +1,6 @@
-tarih: 2026-12-21 01:54 (TR)
+tarih: 2026-12-21 12:09 (TR)
 kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
-ses: Buzzy videosunun kendi sesi
-run: 50691271658
-render: {"duration": 8.04, "images_ok": "buzzy"}
-baslik: Dede Korkut'tan Oğuz Yiğitlerine Öğüt 📜
+ses: Turk seslendirme 1 kayit
+run: 50766649618
+render: {"duration": 17.04, "images_ok": "buzzy"}
+baslik: Fatih Gemileri Karadan Nasıl Yürüttü? ⛵

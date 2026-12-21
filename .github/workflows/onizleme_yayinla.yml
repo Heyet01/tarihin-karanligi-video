@@ -2,12 +2,18 @@ name: Onizlemeyi Yayinla
 
 # Buzzy onizlemesi (onizleme=1 ile sadece siteye konan video) kullanici begenince bunu yayinlar:
 # siteden meta.json okunur, Make'e yayin istegi gider, TikTok kaydi yazilir. (2026-12-21, kullanici onayi)
+# sadece_youtube=1: bozuk YouTube yuklemesini tekrarlamak icin; Instagram adresi bilerek gecersiz verilir
+# (Make'te Instagram adimi hata verip atlanir), TikTok/kalite kaydi yazilmaz.
 on:
   workflow_dispatch:
     inputs:
       folder:
         description: "Sitedeki video klasoru (or. 2026-12-21-b123)"
         required: true
+      sadece_youtube:
+        description: "1 = sadece YouTube'a yukle (Instagram'a tekrar gitmez, TikTok kaydi yazilmaz)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -57,10 +63,16 @@ jobs:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           MAKE_TOKEN: ${{ secrets.MAKE_TOKEN }}
         run: |
-          jq --arg t "$MAKE_TOKEN" '. + {token: $t}' out/notify.json > /tmp/payload.json
+          if [ "${{ inputs.sadece_youtube }}" = "1" ]; then
+            jq --arg t "$MAKE_TOKEN" '. + {token: $t, video_ig_url: (.video_ig_url | sub("video_ig.mp4$"; "instagram_atla.mp4"))}' out/notify.json > /tmp/payload.json
+            echo "sadece YouTube"
+          else
+            jq --arg t "$MAKE_TOKEN" '. + {token: $t}' out/notify.json > /tmp/payload.json
+          fi
           curl -sS -X POST "$MAKE_WEBHOOK_URL" -H "Content-Type: application/json" --data @/tmp/payload.json
 
       - name: TikTok ve kalite kaydi
+        if: inputs.sadece_youtube != '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

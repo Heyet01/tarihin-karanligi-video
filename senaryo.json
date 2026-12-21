@@ -1,22 +1,22 @@
 {
- "topic": "Fatih Sultan Mehmet'in gemileri karadan yürütmesi",
- "category": "Osmanlı",
- "character": "Fatih Sultan Mehmet",
+ "topic": "Deli Dumrul’un Azrail’e meydan okuması",
+ "category": "Türk mitolojisi ve destanları",
+ "character": "Deli Dumrul",
  "character_gender": "erkek",
- "p1": "Bir sabah uyandığınızda dağdan inen gemiler görseniz ne yapardınız? Fatih Sultan Mehmet, İstanbul kuşatmasında gemilerini karadan geçirerek Haliç'e indirdi.",
- "p2": "Denizin yolunu kapatsalar da ben gemilerime karadan yol açarım.",
- "p3": "O sabah surlardaki askerler ne hissetti dersiniz?",
- "video_prompt": "Vertical 9:16 cinematic historical reconstruction, 21 seconds, photorealistic, Ottoman siege of Constantinople in April 1453. Shot 1 (0–4 seconds): A massive wooden Ottoman galley emerges through predawn mist on a wooded hillside above the Golden Horn, its hull sliding over a prepared timber track, thick hemp ropes under tension, astonished Byzantine sentries watching from crenellated stone walls. Shot 2 (4–14 seconds): Low-angle close-up of twenty-one-year-old Sultan Mehmed II wearing a white wrapped Ottoman turban and a richly embroidered dark crimson silk kaftan over chain mail, a curved sword at his waist. His mouth remains completely closed, his determined eyes follow the moving ships, wind catching his cloak as torchlight flickers across his face. Ottoman sailors in linen tunics and felt caps haul ropes behind him. Shot 3 (14–21 seconds): Epic rising aerial view of wooden galleys with furled lateen sails descending toward the shimmering Golden Horn at sunrise, with medieval Galata Tower, Byzantine stone fortifications and the distant dome of Hagia Sophia without minarets. Historically accurate architecture, realistic weight and movement, dramatic natural lighting, no modern objects, nobody speaking, no lip movement, no text or subtitles.",
- "title": "Fatih Gemileri Karadan Nasıl Yürüttü? ⛵",
- "description": "Haliç'in girişini dev bir zincir kapatıyordu. Fatih gemilerine karadan yol açtı. Sen olsan böyle bir planı düşünür müydün? 👇",
- "cover_text": "KARADAKİ GEMİLER",
+ "p1": "Kuru bir derenin üzerine köprü yaptırıp geçmeyenden bile para alan bir yiğit duydunuz mu? Destana göre eski zamanlarda Oğuz yurdunda Deli Dumrul adında bir yiğit yaşardı. Köprüsünden geçenden otuz üç, geçmeyenden ise kırk akçe alırdı. Bir gün köprüsünün yakınlarında genç bir yiğit öldü.",
+ "p2": "Deli Dumrul, gencin canını Azrail’in aldığını öğrenince ona meydan okudu. Ancak Azrail karşısına çıkınca ölümün gücünü anladı. Kendi canı yerine başka bir can bulması gerekiyordu. Annesi de babası da canını vermeyi reddetti. Eşi ise onun uğruna ölmeyi göze aldı.",
+ "p3": "Tanrı ikisine de yüz kırk yıl ömür verdi. Sizce Deli Dumrul’u kurtaran sevgi miydi?",
+ "video_prompt": "Create a 45-second cinematic vertical historical fantasy film, 9:16, inspired by the medieval Oghuz world of the Book of Dede Korkut. Four continuous cinematic shots with consistent character appearance. No dialogue, no lip movement, all mouths closed, no visible text or subtitles. Shot 1, 0–5 seconds: A dramatic aerial descent toward a solitary wooden bridge spanning a completely dry, cracked riverbed in the vast Anatolian steppe. Deli Dumrul stands at its entrance, holding out his palm for silver coins. Shot 2, 5–19 seconds: Track past travelers in woolen tunics and felt caps handing over small silver coins. Reveal a nearby encampment of round felt yurts where mourners gather silently around a covered young warrior. Dumrul turns toward them, his expression shifting from arrogance to anger. Shot 3, 19–37 seconds: Inside a richly woven Oghuz tent, a mysterious white-bearded elder representing Azrael appears in dim firelight. Dumrul, a powerful dark-haired warrior wearing a belted wool kaftan, leather boots and a curved sword at his waist, recoils in fear. The camera circles him as his elderly parents turn away and his wife in a long embroidered dress and woven head covering steps forward, gently taking his hands. Everyone remains silent with closed mouths. Shot 4, 37–45 seconds: The couple stands together beside the wooden bridge at sunrise. Golden light spreads across the immense grasslands as wind moves their garments and the camera slowly rises into an epic panoramic view. Photorealistic textures, restrained supernatural atmosphere, historically inspired Oghuz clothing and architecture, dramatic natural lighting, no modern objects, no graphic violence.",
+ "title": "Azrail’e Meydan Okuyan Deli Dumrul ⚔️",
+ "description": "Deli Dumrul ölümün kendisine meydan okudu. Onu kurtarmak için yalnızca eşi canından vazgeçmeye hazırdı. Sen olsan böyle bir fedakârlık yapar mıydın? 👇",
+ "cover_text": "AZRAİL’E MEYDAN",
  "hashtags": [
-  "fatihsultanmehmet",
-  "istanbulunfethi"
+  "delidumrul",
+  "dedekorkut"
  ],
- "sources_note": "Tursun Bey, Târîh-i Ebü'l-Feth ve Kritovulos Tarihi. Karakterin sözü dramatik canlandırmadır.",
+ "sources_note": "Dede Korkut Kitabı, Duha Koca Oğlu Deli Dumrul Boyu.",
  "model": "chatgpt-plus",
  "date": "2026-12-21",
- "created": "2026-12-21 11:46",
- "description_full": "Haliç'in girişini dev bir zincir kapatıyordu. Fatih gemilerine karadan yol açtı. Sen olsan böyle bir planı düşünür müydün? 👇\n\n🎬 Bu video yapay zekâ ile canlandırılmıştır.\n\n#tarih #fatihsultanmehmet #istanbulunfethi #keşfet #tarihinkaranligi"
+ "created": "2026-12-21 12:30",
+ "description_full": "Deli Dumrul ölümün kendisine meydan okudu. Onu kurtarmak için yalnızca eşi canından vazgeçmeye hazırdı. Sen olsan böyle bir fedakârlık yapar mıydın? 👇\n\n🎬 Bu video yapay zekâ ile canlandırılmıştır.\n\n#tarih #delidumrul #dedekorkut #keşfet #tarihinkaranligi"
 }

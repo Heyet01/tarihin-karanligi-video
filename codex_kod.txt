@@ -1,0 +1,4 @@
+durum: KOD_HAZIR
+link: https://auth.openai.com/codex/device
+kod: E03J-WEOWR
+zaman: 2026-12-21 11:40

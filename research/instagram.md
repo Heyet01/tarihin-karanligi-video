@@ -1,38 +1,40 @@
-# Instagram Araştırması — 14 Aralık 2026 (Pzt)
-Kaynak: Metricool brand 7067413, Reels, 30.11–14.12.2026 (21 Reels). Metricool saatleri UTC görünüyor.
+# Instagram Araştırması — 21 Aralık 2026
+Kaynak: Metricool (7–21 Aralık, 14 kanal Reels'i). "Kaderin Mührü" kurgusal dizi Reels'i (20 Ara, 128 izlenme) ve henüz verisi olmayan Oğuz Kağan Reels'i (20 Ara 21:06 UTC = TR 00:06, saat alışılmışın dışında) hesaba katılmadı.
 
-## En iyi 3 Reels
-1. Bamsı Beyrek'in esareti (30.11) — 1.603 izlenme, ort. 14,9 sn, ilk 3 sn oranı %49,6, 5 kaydetme
-2. Zümrüdüanka / Kaf Dağı (06.12) — 1.252 izlenme, 8,1 sn, %52,0, 8 kaydetme
-3. Kanuni'nin Zigetvar'daki kalbi (01.12) — 316 izlenme, 7,4 sn, %44,3
-Ortak: 2'si Türk mitolojisi/destan; hepsi %44+ ilk 3 sn ve 7+ sn ort. izleme; tanıdık isim + somut tuhaf olay.
+## Performans
+- Toplam 1.678 izlenme, Reels başına ort. ~120. 1.000+ izlenme alan Reels: 0.
+- En iyi 3: Karakoncolos 369 izl. (ilk 3 sn %28,9; 3,9 sn) | Titanik'in son uyarısı 138 (%39,1; 7,8 sn) | Babür Şah 136 (%46,2; 7,8 sn).
+- Ortak nokta: herkesin bildiği isim/olay + somut "sır" (Titanik, Babür) ya da mevsimsel mitoloji (Karakoncolos = zemheri). Karakoncolos düşük 3 sn oranına rağmen en iyisi → konu/mevsim uyumu belirleyici.
+- En kötü 3: Fatih'in gizemli sonu 9 (%44,4) | Dyatlov Geçidi 9 (%55,6) | Herculaneum parşömenleri 34 (%32,3).
+- Ortak nokta: Fatih ve Dyatlov yüksek 3 sn oranına rağmen 9'da kaldı → dağıtıma hiç girmemiş gibi (sebep veri yok; AI etiketi o gün eklendi mi kontrol edilmeli). Herculaneum: az bilinen yer adı.
+- Geçmiş bulgu güncellemesi: bu dönemde 14 Reels'in 9'u %38+ ilk 3 sn oranı aldı (ort. %41,2) ama hiçbiri 1.000'e ulaşmadı; %38 tek başına yetmiyor.
+- Ortalama izleme süresi 3,8–7,8 sn (çok kısa).
+- Etkileşim: 45 beğeni + 0 yorum + 0 paylaşım + 0 kaydetme = 45 / 1.678 = %2,68. Hedef %3,5 → 0,82 puan geride.
 
-## En kötü 3 Reels
-1. Fatih'in gizemli sonu (09.12) — 9 izlenme, 4,3 sn, %44,4 → büyük isim ve iyi orana rağmen 9: yayın/dağıtım sorunu olabilir, kontrol edilmeli
-2. Yapay zekâ / Herculaneum parşömenleri (10.12) — 34 izlenme, 5,9 sn, %32,3 (az bilinen yer adı)
-3. Rasputin (30.11) — 82 izlenme, 6,1 sn, %43,7; başlıkta yazım hatası "Raspotin"
-
-## Sayılar
-- 1.000+ izlenme: 21 Reels'ten 2'si (ikisi de mitoloji/destan).
-- %38 kuralı bu dönemde yetmedi: %38+ olan 13 Reels'ten 11'i 9–316 izlenmede kaldı; 1.000+ alan ikisi %49,6+.
-- En uzun ort. izleme: Vikingler/Amerika 19,2 sn ama 154 izlenme (izlenme süresi tek başına yetmiyor).
-- Paylaşım toplamı 1 (Napolyon). Kaydetme 14; 13'ü iki hit'ten. "Gönder" CTA'sı paylaşım getirmiyor.
-- 6 Aralık'tan beri günde 1 Reels görünüyor (akşam slotu yok); açıklama "Her gün 2" → "Her gün yeni" olmuş.
+## Kontrol listesi
+1. Altın saat: veri yok (saat bazlı karşılaştırma yok); paylaşımlar TR ~12:10, tutarlı. 20 Ara Reels'i TR 00:06'da çıktı → kontrol edilmeli.
+2. Eylem çağrısı: zayıf — her açıklamada soru + "gönder" var ama 14 Reels'te 0 yorum, 0 paylaşım. Kalıp metin etkisiz.
+3. Hashtag: zayıf — hep aynı #tarih #keşfet + 1 konu etiketi. Instagram en fazla 5 etiket gösteriyor; #keşfet atılmalı.
+4. Görsel tutarlılık: veri yok (kapaklar görülemedi); ayrıca profilde kurgusal "Kaderin Mührü" dizisi var, tarih profil kimliğini bozuyor.
+5. Etkileşim oranı: zayıf — %2,68 (hedef %3,5+).
+6. Algoritma etkenleri: en zayıf = ilişki (0 yorum, 0 DM paylaşımı); ilgi de zayıf (izleme süresi <8 sn).
+7. Stories: öneri — kullanıcı her yeni Reels'i elle Hikâye'ye "anket/soru" çıkartmasıyla paylaşabilir (ücretsiz).
 
 ## Rakip / trend bulguları
-- Türk tarih hesapları (@tarihselmizah, @mizahsentarih, @avartarih) üzerine DergiPark çalışması: askeri-siyasi olaylar, Türk tarihi ve yakın Batı tarihi baskın; sosyal/kültürel konular az. Bu haftaya ait rakip Reels verisi ücretsiz aramayla bulunamadı.
-- Algoritma: Mosseri'nin adını koyduğu sinyaller izlenme süresi, erişim başına beğeni, erişim başına DM gönderimi. Takip etmeyenlere dağıtımda paylaşım/DM ve özgünlük öne çıkıyor; repost/filigranlı içerik cezalı.
-- "Your Algorithm" konu kontrolleri Reels → Keşfet → ana akışa yayıldı: net niş (tarih/gizem) tutarlılığı önemli. Hashtag üst sınırı 5 (biz 5 kullanıyoruz, uygun).
-- Gündem: bu haftaya özgü bir tarih konusu bulunamadı; son haftaların haberlerinde Sivas'ta Hitit keşfi, "Napolyon şifresi çözüldü", Göbeklitepe kuzey kazısı var.
+- 2026 Reels sıralaması: önce izleme süresi/tamamlama, sonra erişim başına DM gönderimi, sonra beğeni. Yorum ana sinyaller arasında sayılmıyor.
+- Takip etmeyenlere erişim çoğunlukla Reels sekmesinden; "Senin Algoritman" konu kontrolleri kullanıcıya konu seçtiriyor → açıklamada net konu kelimeleri (Osmanlı, mitoloji) önemli.
+- Kısa ve tekrar izlenen Reels (15–30 sn, döngülü) uzun tek izlemeden üstün tutuluyor.
+- Türkiye gündemi: Arkeofili ve Archaeology Magazine 2026 listeleri (16 Ara) — Kekova'da 4.700 yıllık "dünyanın en eski batığı" (Guinness), Sefertepe'de en eski anıtsal taş merdiven.
+- Türkçe tarih/gizem hesapları için arama somut rakam vermedi (veri yok); tarih memleri araştırması askeri-siyasi olayların ve Türk tarihinin öne çıktığını gösteriyor.
 
 ## Instagram'a özel 3 öneri
-1. Mitoloji/destan oranını artır; "kahraman + tuhaf sınav" kalıbı iki hit'i de verdi.
-2. İlk 3 saniyede hedef %50: soruyu değil, en tuhaf somut detayı ilk cümlede ver.
-3. Paylaşım ≈0: CTA'yı videonun içine (son 2 sn) taşı ("bunu bilmeyen arkadaşına gönder"); başlık yazım kontrolü ekle.
+1. Kalıp CTA yerine videonun SONUNDA tek seçenekli soru ("A mı B mi? yoruma yaz") ve "bunu ... sevene gönder" diye somut kişi tarifi.
+2. Hashtag (5): #tarih + kategori (#osmanlıtarihi / #türkmitolojisi / #gizem) + konu + #tarihbilgisi + #tarihinkaranligi; #keşfet çıkar.
+3. Reels'i 20–30 sn'ye indirip son cümleyi ilk sahneye bağlayan döngü kur; izleme süresi 8 sn altında.
 
 ## 5 konu önerisi
-Türk mitolojisi ve destanları | Basat Tepegöz'ü Nasıl Yendi? (efsane)
-Osmanlı | Kösem Sultan'ın Sarayda Boğularak Öldürülmesi
-İlk Türk devletleri ve Orta Asya | Attila'nın Düğün Gecesindeki Ani Ölümü
-Dünya gizemleri | Dyatlov Geçidi: Çadırını İçeriden Kesip Kaçan 9 Dağcı
-Türk mitolojisi ve destanları | Ergenekon'dan Demir Dağı Eriterek Çıkış (efsane)
+Türk mitolojisi ve destanları | Nardugan: Kış gündönümünde yeniden doğan Güneş (efsane)
+Dünya gizemleri | Kekova'da bulunan dünyanın en eski batığı: 4.700 yıllık gemi
+Osmanlı | Şehzade Mustafa'nın Kanuni'nin çadırında idamı
+İlk Türk devletleri ve Orta Asya | Attila'nın düğün gecesindeki ani ölümü
+Selçuklu ve erken Türk | Sultan Sencer'in Oğuzlara esir düşmesi

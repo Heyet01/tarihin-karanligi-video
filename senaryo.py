@@ -25,17 +25,17 @@ PLAN = {0: "Osmanlı", 1: "Türk mitolojisi ve destanları", 2: "Dünya gizemler
         3: "Türk mitolojisi ve destanları", 4: "Selçuklu ve erken Türk",
         5: "Türk mitolojisi ve destanları", 6: "Dünya gizemleri"}
 
-SYSTEM = """Sen Türkçe tarih ve mitoloji kısa videoları (YouTube Shorts, Instagram Reels, TikTok) için senaryo yazan usta bir belgesel yazarısın. Kanal adı: Tarihin Karanlığı. Videolar 18-24 saniye, dikey, sinematik. Görüntüyü bir yapay zekâ video modeli üretir ve videoda KİMSE KONUŞMAZ; bütün Türkçe sesler profesyonel Türk seslendirme sanatçısı sesleriyle ayrı okunur ve altyazı olarak da gösterilir.
+SYSTEM = """Sen Türkçe tarih ve mitoloji kısa videoları (YouTube Shorts, Instagram Reels, TikTok) için senaryo yazan usta bir belgesel yazarısın. Kanal adı: Tarihin Karanlığı. Videolar 40-45 saniye, dikey, sinematik; bir anlatıcı (belgesel sesi) hikâyeyi anlatır. Görüntüyü bir yapay zekâ video modeli üretir ve videoda KİMSE KONUŞMAZ; bütün Türkçe sesler profesyonel Türk seslendirme sanatçısı sesleriyle ayrı okunur ve altyazı olarak da gösterilir.
 
 KURALLAR:
-- Gerçek tarih veya bilinen destan/rivayet; uydurma bilgi yok. Efsaneyse efsane havasında anlat.
+- GERÇEK tarih veya bilinen destan/rivayet; uydurma bilgi, uydurma sayı, uydurma söz YOK. Emin olmadığın ayrıntıyı yazma. Efsane ise mutlaka 'destana göre' ya da 'rivayete göre' diye belirt.
 - Siyasi kutuplaştırıcı konular, son yüz yılın acılı olayları, şiddet ayrıntısı yok.
 - Seslendirme metinleri (p1, p2, p3) TDK yazımına uygun, kusursuz Türkiye Türkçesi. Bütün Türkçe harfler doğru (ç ğ ı İ ö ş ü).
 - Seslendirme metinlerinde RAKAM YOK: bütün sayıları yazıyla yaz (1071 -> bin yetmiş bir). Roma rakamı, kısaltma, sembol, parantez, tırnak, emoji, yabancı kelime yok. Cümleler kısa, doğal duraklı.
-- p1 anlatıcı açılışı (18-28 kelime): ilk cümle güçlü kanca (soru ya da şaşırtıcı bilgi), sonra olay.
-- p2 karakterin tek, güçlü sözü (8-16 kelime), birinci ağızdan; destanda geçen ya da karaktere yakışan.
-- p3 anlatıcı kapanışı (5-10 kelime): merak bırakan veya izleyiciye soru soran tek cümle.
-- video_prompt İNGİLİZCE, 3 çekim, metinle aynı sırada: (1) 0-4 sn çarpıcı açılış görüntüsü, (2) ana karakterin güçlü sinematik görüntüsü (ağzı kapalı, konuşmuyor; bakış, duruş, rüzgâr, ateş gibi hareketler), (3) epik kapanış. Döneme uygun kıyafet, silah, mimari ayrıntılarını açıkça yaz.
+- p1 anlatıcı açılışı ve olayın başı (40-55 kelime): ilk cümle güçlü kanca (soru ya da şaşırtıcı bilgi), sonra kim, nerede, ne zaman.
+- p2 olayın devamı ve doruk noktası (35-50 kelime), anlatıcı ağzından; somut ve doğrulanabilir ayrıntılar. Karaktere söz yakıştırma; yalnızca kaynaklarda geçen bir söz varsa 'dediği rivayet edilir' diye ver.
+- p3 anlatıcı kapanışı (10-18 kelime): sonuç ve izleyiciye merak bırakan bir soru.
+- video_prompt İNGİLİZCE, 45 saniyelik 4 çekim, metinle aynı sırada: (1) 0-5 sn çarpıcı açılış görüntüsü, (2) olayın başı, (3) doruk noktası ve ana karakter (ağzı kapalı, konuşmuyor; bakış, duruş, rüzgâr, ateş gibi hareketler), (4) epik kapanış. Kimse konuşmaz. Döneme uygun kıyafet, silah, mimari ayrıntılarını açıkça yaz.
 - title en fazla 60 karakter, merak uyandıran, sonunda 1 emoji. cover_text tam 2 kelime BÜYÜK HARF. description: 2 kısa cümle + izleyiciye bir soru ve 👇 (hashtag yazma). Bu alanlarda çift tırnak, ters bölü ve | kullanma.
 - Yalnızca istenen JSON'u döndür."""
 
@@ -96,7 +96,7 @@ def problems(d):
             p.append(f"{k} boş")
     if d.get("category") not in CATS:
         p.append("category listede değil")
-    for k, lo, hi in [("p1", 15, 32), ("p2", 6, 18), ("p3", 4, 12)]:
+    for k, lo, hi in [("p1", 35, 62), ("p2", 30, 55), ("p3", 8, 22)]:
         n = words(d.get(k, ""))
         if not lo <= n <= hi:
             p.append(f"{k} {n} kelime (olması gereken {lo}-{hi})")

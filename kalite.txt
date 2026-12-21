@@ -1,6 +1,4 @@
-tarih: 2026-12-21 12:09 (TR)
-kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
-ses: Turk seslendirme 1 kayit
-run: 50766649618
-render: {"duration": 17.04, "images_ok": "buzzy"}
-baslik: Fatih Gemileri Karadan Nasıl Yürüttü? ⛵
+tarih: 2026-12-21 20:46 (TR)
+kaynak: BUZZY onizleme yayini (Turk seslendirme)
+render: {"duration": 49.5, "images_ok": "buzzy"}
+baslik: Azrail’e Meydan Okuyan Deli Dumrul ⚔️

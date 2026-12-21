@@ -173,7 +173,7 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
                   f"atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[voice]")
     if konusan:
         pass
-    elif has_audio(raw):
+    elif has_audio(raw) and os.environ.get("KONUSAN") != "2":  # KONUSAN=2: videonun kendi sesi tamamen kapatilir (2026-12-21)
         fc.append("[voice]asplit=2[vo1][vo2]")
         fc.append(f"[0:a]aresample=48000,apad,atrim=0:{total},volume=0.30[bg]")
         fc.append("[bg][vo1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[bgd]")

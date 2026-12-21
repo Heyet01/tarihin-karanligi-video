@@ -188,6 +188,29 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
     return total
 
 
+YT_MAX_BYTES = 4_600_000  # Make ucretsiz plan dosya siniri 5 MB (2026-12-21: 45 sn video bos yuklendi)
+
+
+def make_yt(ig, out):
+    """YouTube kopyasi Make'in 5 MB sinirina sigsin: buyukse bit hiziyla (2 gecis) yeniden kodlanir."""
+    if ig.stat().st_size <= YT_MAX_BYTES:
+        out.write_bytes(ig.read_bytes())
+        return
+    dur = probe_duration(ig) or 45.0
+    for target in (YT_MAX_BYTES * 0.93, YT_MAX_BYTES * 0.80):
+        vk = max(250, int(target * 8 / dur / 1000) - 96)
+        common = ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k", "-pix_fmt", "yuv420p"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-pass", "1",
+                        "-passlogfile", str(out) + ".log", "-an", "-f", "mp4", "/dev/null"], check=True, timeout=900)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-pass", "2",
+                        "-passlogfile", str(out) + ".log", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-ar", "48000",
+                        "-movflags", "+faststart", str(out)], check=True, timeout=900)
+        log("youtube kopyasi:", round(out.stat().st_size / 1e6, 2), "MB", vk, "kbps")
+        if out.stat().st_size <= YT_MAX_BYTES:
+            return
+    raise SystemExit("youtube kopyasi 5 MB altina indirilemedi")
+
+
 def main():
     url = os.environ.get("VIDEO_URL", "").strip()
     if not re.match(r"^https://[a-z0-9.-]*buzzy\.now/[\w./%-]+\.mp4$", url):
@@ -224,7 +247,7 @@ def main():
                         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000", "-movflags", "+faststart", str(ig)],
                        check=True, timeout=600)
-    (dest / "video_yt.mp4").write_bytes(ig.read_bytes())
+    make_yt(ig, dest / "video_yt.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(ig), "-frames:v", "1",
                     "-q:v", "3", str(dest / "cover.jpg")], check=True, timeout=120)
     dur = probe_duration(ig)

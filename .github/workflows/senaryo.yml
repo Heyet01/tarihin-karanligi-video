@@ -2,6 +2,7 @@ name: ChatGPT Senaryo
 
 # Buzzy Yapimcisi ajani her sabah bunu baslatir: ChatGPT gunun senaryosunu yazar,
 # state dalina senaryo.json ve gecmis.json kaydedilir. (2026-12-21, kullanici onayi)
+# Oncelik: OPENAI_API_KEY varsa API; yoksa ChatGPT Plus girisi (gizli actions cache, ucretsiz).
 on:
   workflow_dispatch:
     inputs:
@@ -30,14 +31,64 @@ jobs:
             echo '[{"topic":"Ergenekon destanı"},{"topic":"Oğuz Kağan"},{"topic":"Alp Arslan Malazgirt"},{"topic":"Halfeti batık şehir"},{"topic":"Manas destanı"}]' > gecmis.json
           python -c "import json;json.load(open('gecmis.json'))" || echo '[]' > gecmis.json
 
+      - name: Plus girisini onbellekten al
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/cxa
+          key: codex-auth-none
+          restore-keys: codex-auth-
+
+      - name: ChatGPT Plus girisini yukle
+        id: plus
+        env:
+          K1: ${{ secrets.MAKE_TOKEN }}
+          K2: ${{ secrets.HORDE_API_KEY }}
+        run: |
+          set +e
+          if [ ! -s /tmp/cxa/codex_auth.enc ]; then echo "plus=0" >> $GITHUB_OUTPUT; echo "Plus girisi yok"; exit 0; fi
+          npm i -g @openai/codex >/dev/null 2>&1
+          mkdir -p ~/.codex && printf 'cli_auth_credentials_store = "file"\n' > ~/.codex/config.toml
+          K=$(printf '%s:%s' "$K1" "$K2" | sha256sum | cut -d' ' -f1)
+          if K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K -in /tmp/cxa/codex_auth.enc -out ~/.codex/auth.json; then
+            chmod 600 ~/.codex/auth.json
+            sha256sum ~/.codex/auth.json | cut -d' ' -f1 > /tmp/auth_eski.sha
+            echo "plus=1" >> $GITHUB_OUTPUT; echo "Plus girisi yuklendi"
+          else
+            rm -f ~/.codex/auth.json; echo "plus=0" >> $GITHUB_OUTPUT; echo "Plus girisi cozulemedi"
+          fi
+
       - name: ChatGPT senaryoyu yazsin
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          USE_CODEX: ${{ steps.plus.outputs.plus == '1' && secrets.OPENAI_API_KEY == '' && '1' || '0' }}
           CATEGORY: ${{ inputs.category }}
           GECMIS: gecmis.json
         run: |
-          [ -n "$OPENAI_API_KEY" ] || { mkdir -p out; echo "OPENAI_API_KEY secret'i yok" > out/error.txt; echo "OPENAI_API_KEY yok"; exit 1; }
+          if [ "$USE_CODEX" != "1" ] && [ -z "$OPENAI_API_KEY" ]; then
+            mkdir -p out; echo "ChatGPT baglantisi yok (Plus girisi ya da API anahtari)" > out/error.txt; echo "baglanti yok"; exit 1
+          fi
           python senaryo.py
+
+      - name: Yenilenen Plus girisini hazirla
+        id: yeni
+        if: always() && steps.plus.outputs.plus == '1'
+        env:
+          K1: ${{ secrets.MAKE_TOKEN }}
+          K2: ${{ secrets.HORDE_API_KEY }}
+        run: |
+          [ -s ~/.codex/auth.json ] || exit 0
+          [ "$(sha256sum ~/.codex/auth.json | cut -d' ' -f1)" = "$(cat /tmp/auth_eski.sha)" ] && { echo "degismedi"; exit 0; }
+          K=$(printf '%s:%s' "$K1" "$K2" | sha256sum | cut -d' ' -f1)
+          mkdir -p /tmp/cxa
+          K="$K" openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:K -in ~/.codex/auth.json -out /tmp/cxa/codex_auth.enc
+          echo "degisti=1" >> $GITHUB_OUTPUT
+
+      - name: Yenilenen girisi gizli onbellege koy
+        if: always() && steps.yeni.outputs.degisti == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/cxa
+          key: codex-auth-${{ github.run_id }}
 
       - name: State dalina kaydet
         if: always()

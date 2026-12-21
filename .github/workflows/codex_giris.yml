@@ -1,0 +1,93 @@
+name: ChatGPT Plus Giris
+
+# ChatGPT Plus hesabini (Codex CLI cihaz kodu girisi) sisteme baglar. API anahtari gerekmez.
+# Kod state dalindaki codex_kod.txt dosyasina yazilir; kullanici telefondan girer.
+# Giris bilgisi sifrelenip GitHub'in gizli onbellegine (actions cache) konur; herkese acik dosyaya YAZILMAZ. (2026-12-21, kullanici onayi)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: codex-auth
+  cancel-in-progress: false
+
+jobs:
+  giris:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      K1: ${{ secrets.MAKE_TOKEN }}
+      K2: ${{ secrets.HORDE_API_KEY }}
+    steps:
+      - name: Codex kur
+        run: |
+          npm i -g @openai/codex >/dev/null 2>&1
+          codex --version
+          mkdir -p ~/.codex && printf 'cli_auth_credentials_store = "file"\n' > ~/.codex/config.toml
+
+      - name: Yardimcilar
+        run: |
+          cat > /tmp/kaydet.sh <<'SH'
+          # kaydet <yerel dosya> <state dalindaki ad>
+          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          SHA=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$API/contents/$2?ref=state" | jq -r '.sha // empty')
+          jq -n --arg c "$(base64 -w0 "$1")" --arg s "$SHA" --arg m "codex: $2" \
+            '{message: $m, content: $c, branch: "state"} + (if $s != "" then {sha: $s} else {} end)' > /tmp/b.json
+          curl -sf -H "Authorization: Bearer $GH_TOKEN" -X PUT "$API/contents/$2" --data @/tmp/b.json > /dev/null && echo "$2 kaydedildi"
+          SH
+          chmod +x /tmp/kaydet.sh
+
+      - name: Cihaz kodu al ve bekle
+        run: |
+          set +e
+          ( codex login --device-auth > /tmp/login.txt 2>&1; echo "rc=$?" >> /tmp/login.txt ) &
+          for i in $(seq 1 40); do
+            sleep 3
+            CLEAN=$(sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/login.txt)
+            URL=$(echo "$CLEAN" | grep -oE 'https://[^ ]*' | head -1)
+            KOD=$(echo "$CLEAN" | grep -oE '\b[A-Z0-9]{4,5}-[A-Z0-9]{4,6}\b' | head -1)
+            [ -n "$URL" ] && [ -n "$KOD" ] && break
+            grep -q "rc=" /tmp/login.txt && break
+          done
+          if [ -z "$KOD" ]; then
+            echo "durum: HATA" > /tmp/kod.txt
+            echo "$CLEAN" | grep -viE 'token|bearer' | tail -5 >> /tmp/kod.txt
+            /tmp/kaydet.sh /tmp/kod.txt codex_kod.txt
+            exit 1
+          fi
+          printf 'durum: KOD_HAZIR\nlink: %s\nkod: %s\nzaman: %s\n' "$URL" "$KOD" "$(TZ=Europe/Istanbul date '+%F %H:%M')" > /tmp/kod.txt
+          /tmp/kaydet.sh /tmp/kod.txt codex_kod.txt
+          for i in $(seq 1 300); do
+            [ -s ~/.codex/auth.json ] && break
+            grep -q "rc=" /tmp/login.txt && break
+            sleep 3
+          done
+          sleep 3
+          if [ ! -s ~/.codex/auth.json ]; then
+            printf 'durum: HATA\nneden: kod girilmedi ya da onaylanmadi\n' > /tmp/kod.txt
+            /tmp/kaydet.sh /tmp/kod.txt codex_kod.txt
+            exit 1
+          fi
+          echo "giris tamam"
+
+      - name: Deneme ve sifreli kayit
+        run: |
+          set -e
+          K=$(printf '%s:%s' "$K1" "$K2" | sha256sum | cut -d' ' -f1)
+          [ ${#K1} -gt 5 ] || { echo "anahtar yok"; exit 1; }
+          cd "$(mktemp -d)"
+          echo 'Sadece su kelimeyi yaz: tamam' | codex exec --skip-git-repo-check --ephemeral -s read-only -o /tmp/cevap.txt - > /dev/null 2>&1 || true
+          CEVAP=$(head -c 40 /tmp/cevap.txt 2>/dev/null | tr -d '\n')
+          mkdir -p /tmp/cxa
+          K="$K" openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:K -in ~/.codex/auth.json -out /tmp/cxa/codex_auth.enc
+          printf 'durum: BAGLANDI\ndeneme cevabi: %s\nzaman: %s\n' "$CEVAP" "$(TZ=Europe/Istanbul date '+%F %H:%M')" > /tmp/kod.txt
+          /tmp/kaydet.sh /tmp/kod.txt codex_kod.txt
+
+      - name: Gizli onbellege koy
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/cxa
+          key: codex-auth-${{ github.run_id }}

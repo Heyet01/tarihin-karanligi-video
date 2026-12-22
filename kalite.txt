@@ -1,6 +1,6 @@
-tarih: 2026-12-22 10:43 (TR)
+tarih: 2026-12-22 11:43 (TR)
 kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
-ses: Turk seslendirme 1 kayit
-run: 51002764862
-render: {"duration": 57.27, "images_ok": "buzzy"}
+ses: Turk seslendirme 4 kayit
+run: 51013380393
+render: {"duration": 50.86, "images_ok": "buzzy"}
 baslik: Öldü Sanıldı, On Altı Yıl Sonra Düğüne Geldi 🏹

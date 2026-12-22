@@ -1,4 +1,6 @@
-tarih: 2026-12-21 20:46 (TR)
-kaynak: BUZZY onizleme yayini (Turk seslendirme)
-render: {"duration": 49.5, "images_ok": "buzzy"}
-baslik: Azrail’e Meydan Okuyan Deli Dumrul ⚔️
+tarih: 2026-12-22 10:43 (TR)
+kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
+ses: Turk seslendirme 1 kayit
+run: 51002764862
+render: {"duration": 57.27, "images_ok": "buzzy"}
+baslik: Öldü Sanıldı, On Altı Yıl Sonra Düğüne Geldi 🏹

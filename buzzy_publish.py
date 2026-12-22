@@ -358,7 +358,9 @@ def main():
     (site / "index.html").write_text(
         f'<!doctype html><meta charset="utf-8"><title>Tarihin Karanlığı</title>'
         f'<p>Son video: <a href="{folder}/video_ig.mp4">{folder}</a></p>', encoding="utf-8")
-    (OUT / "notify.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    # 2026-12-22: paylasimi Buffer yapiyor (yapay zeka etiketi icin); Make "publish" yoluna girmez.
+    # Sitedeki meta.json "publish" kalir: onizleme_yayinla.yml yedek yol olarak calisir.
+    (OUT / "notify.json").write_text(json.dumps({**meta, "action": "buffer"}, ensure_ascii=False), encoding="utf-8")
     (OUT / "kalite.txt").write_text(
         f"tarih: {tr_now().strftime('%Y-%m-%d %H:%M')} (TR)\nkaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)\n"
         f"ses: {'Turk seslendirme ' + str(len(audio_urls)) + ' kayit' if audio_urls else 'Buzzy videosunun kendi sesi'}\n"

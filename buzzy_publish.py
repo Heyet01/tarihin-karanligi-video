@@ -175,12 +175,12 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
         for j, p in enumerate(parts):
             seg = d * weights[j] / tot
             png = workdir / f"alt{i}_{j}.png"
-            w, h = text_png(tr_upper(p), png, 66)
+            w, h = text_png(tr_upper(p), png, 98, max_w=930, stroke=10)
             overlays.append((png, acc, acc + seg, "(W-w)/2", "H*0.70"))
             acc += seg
     if cover:
         png = workdir / "kapak.png"
-        text_png(tr_upper(cover), png, 118, max_w=660, fill=(255, 214, 64, 255), stroke=9)
+        text_png(tr_upper(cover), png, 172, max_w=960, fill=(255, 214, 64, 255), stroke=13)
         overlays.append((png, 0.0, 1.6, "(W-w)/2", "H*0.16"))
 
     inputs = ["-i", str(raw)]
@@ -192,7 +192,7 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
     nv = 0 if konusan else len(vids)
     fc = []
     pad = max(0.0, total - vdur)
-    v = "[0:v]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=30"
+    v = "[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=30"
     if pad > 0.05:
         v += f",tpad=stop_mode=clone:stop_duration={pad:.2f}"
     fc.append(v + "[v0]")
@@ -225,31 +225,54 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
            "-map", f"[{cur}]", "-map", "[aout]", "-t", f"{total}",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000", "-movflags", "+faststart", str(out_path)]
-    subprocess.run(cmd, check=True, timeout=900)
+    subprocess.run(cmd, check=True, timeout=1200)
     return total
 
 
-YT_MAX_BYTES = 4_600_000  # Make ucretsiz plan dosya siniri 5 MB (2026-12-21: 45 sn video bos yuklendi)
+YT_MAX_BYTES = 4_850_000  # Make ucretsiz plan dosya siniri 5 MB (2026-12-21: 45 sn video bos yuklendi)
 
 
 def make_yt(ig, out):
-    """YouTube kopyasi Make'in 5 MB sinirina sigsin: buyukse bit hiziyla (2 gecis) yeniden kodlanir."""
-    if ig.stat().st_size <= YT_MAX_BYTES:
-        out.write_bytes(ig.read_bytes())
-        return
-    dur = probe_duration(ig) or 45.0
-    for target in (YT_MAX_BYTES * 0.93, YT_MAX_BYTES * 0.80):
-        vk = max(250, int(target * 8 / dur / 1000) - 96)
-        common = ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k", "-pix_fmt", "yuv420p"]
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-pass", "1",
-                        "-passlogfile", str(out) + ".log", "-an", "-f", "mp4", "/dev/null"], check=True, timeout=900)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-pass", "2",
-                        "-passlogfile", str(out) + ".log", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-ar", "48000",
-                        "-movflags", "+faststart", str(out)], check=True, timeout=900)
-        log("youtube kopyasi:", round(out.stat().st_size / 1e6, 2), "MB", vk, "kbps")
-        if out.stat().st_size <= YT_MAX_BYTES:
+    """YouTube kopyasi Make'in 5 MB sinirina sigar. 2026-12-22: H.264 yerine HEVC (ayni boyutta daha net),
+    720x1280, 2 gecis; boyut tutmazsa daha dusuk hizla yeniden denenir."""
+    dur = probe_duration(ig) or 60.0
+    for target in (YT_MAX_BYTES * 0.95, YT_MAX_BYTES * 0.85, YT_MAX_BYTES * 0.70):
+        vk = min(2500, max(200, int(target * 8 / dur / 1000) - 84))
+        common = ["-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx265", "-preset", "medium", "-b:v", f"{vk}k",
+                  "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]
+        st = str(out) + ".log"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-x265-params",
+                        f"pass=1:stats={st}:log-level=error", "-an", "-f", "null", "/dev/null"], check=True, timeout=1200)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ig), *common, "-x265-params",
+                        f"pass=2:stats={st}:log-level=error", "-c:a", "aac", "-b:a", "80k", "-ac", "2", "-ar", "48000",
+                        "-movflags", "+faststart", str(out)], check=True, timeout=1200)
+        for f in out.parent.glob(out.name + ".log*"):
+            f.unlink()
+        d2 = probe_duration(out)
+        log("youtube kopyasi:", round(out.stat().st_size / 1e6, 2), "MB", vk, "kbps", d2, "sn")
+        if out.stat().st_size <= YT_MAX_BYTES and abs(d2 - dur) < 1.5:
             return
     raise SystemExit("youtube kopyasi 5 MB altina indirilemedi")
+
+
+def keep_previous(site, folder):
+    """2026-12-22: site yalnizca son klasoru tutuyordu; onizleme, TikTok'a gidecek yayinlanmis videoyu
+    siliyordu. Son yayinlanan videonun klasoru yeni siteye de kopyalanir."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "Heyet01/tarihin-karanligi-video")
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/refs/heads/state/tiktok.json"
+                                    f"?t={os.environ.get('GITHUB_RUN_ID', '0')}", timeout=30) as r:
+            u = json.loads(r.read()).get("video_url", "")
+        m = re.match(r"^(https://[a-z0-9-]+\.github\.io/[\w.-]+/(\d{4}-\d\d-\d\d-b\d+)/)video_ig\.mp4$", u)
+        if not m or m.group(2) == folder:
+            return
+        old = site / m.group(2)
+        old.mkdir(parents=True, exist_ok=True)
+        for name, least in (("video_ig.mp4", 200_000), ("video_yt.mp4", 200_000), ("meta.json", 50), ("cover.jpg", 500)):
+            download(m.group(1) + name, old / name, least)
+        log("onceki yayin korundu:", m.group(2))
+    except (Exception, SystemExit) as e:  # noqa: BLE001 - eski video alinamazsa yeni video yine de yayinlanir
+        log("onceki yayin korunamadi:", e)
 
 
 def main():
@@ -312,7 +335,7 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "Heyet01/tarihin-karanligi-video")
     owner, name = repo.split("/")
     base = f"https://{owner.lower()}.github.io/{name}/{folder}/"
-    full_desc = desc + "\n\n🔔 Her gün yeni bir tarih sırrı: abone ol, devamını kaçırma!"
+    full_desc = desc + "\n\n🔔 Yeni tarih sırları için abone ol, devamını kaçırma!"
     meta = {
         "action": "publish", "folder": folder, "title": title, "description": full_desc,
         "fact_check": "", "cover_text": cover, "script": desc[:500], "duration": dur,
@@ -324,11 +347,12 @@ def main():
                                      "defaultLanguage": "tr", "defaultAudioLanguage": "tr"})
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     (site / ".nojekyll").write_text("")
+    keep_previous(site, folder)
     state = load_state()
     pl = {"topic": topic, "category": category, "part": 0}
     save_state(state, pl, {"title": title}, desc[:500], site, folder, {})
     tiktok = {"date": tr_now().strftime("%Y-%m-%d"), "part": 0, "full": False, "title": title[:90],
-              "caption": tiktok_caption(title, full_desc), "video_url": base + "video_ig.mp4", "posted": False,
+              "caption": tiktok_caption(title, full_desc).replace("her gün yeni bir tarih sırrı!", "yeni tarih sırlarını kaçırma!"), "video_url": base + "video_ig.mp4", "posted": False,
               "source": "buzzy"}
     (OUT / "tiktok.json").write_text(json.dumps(tiktok, ensure_ascii=False, indent=1), encoding="utf-8")
     (site / "index.html").write_text(

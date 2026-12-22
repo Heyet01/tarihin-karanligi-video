@@ -46,6 +46,10 @@ on:
         description: "Video+ses hizi (1 = normal, 1.1 = yuzde 10 hizli; dudak uyumu korunur)"
         required: false
         default: "1"
+      sahneler:
+        description: "Her sahnenin Buzzy videosundaki suresi (sn, virgulle; ses kaydi sayisi kadar). Bos ise eski zamanlama"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -87,6 +91,7 @@ jobs:
           CAPTIONS: ${{ inputs.captions }}
           KONUSAN: ${{ inputs.konusan }}
           HIZ: ${{ inputs.hiz }}
+          SAHNELER: ${{ inputs.sahneler }}
         run: python buzzy_publish.py
 
       - uses: actions/configure-pages@v5

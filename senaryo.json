@@ -1,22 +1,22 @@
 {
- "topic": "Deli Dumrul’un Azrail’e meydan okuması",
+ "topic": "Bamsı Beyrek'in on altı yıllık esareti",
  "category": "Türk mitolojisi ve destanları",
- "character": "Deli Dumrul",
+ "character": "Bamsı Beyrek",
  "character_gender": "erkek",
- "p1": "Kuru bir derenin üzerine köprü yaptırıp geçmeyenden bile para alan bir yiğit duydunuz mu? Destana göre eski zamanlarda Oğuz yurdunda Deli Dumrul adında bir yiğit yaşardı. Köprüsünden geçenden otuz üç, geçmeyenden ise kırk akçe alırdı. Bir gün köprüsünün yakınlarında genç bir yiğit öldü.",
- "p2": "Deli Dumrul, gencin canını Azrail’in aldığını öğrenince ona meydan okudu. Ancak Azrail karşısına çıkınca ölümün gücünü anladı. Kendi canı yerine başka bir can bulması gerekiyordu. Annesi de babası da canını vermeyi reddetti. Eşi ise onun uğruna ölmeyi göze aldı.",
- "p3": "Tanrı ikisine de yüz kırk yıl ömür verdi. Sizce Deli Dumrul’u kurtaran sevgi miydi?",
- "video_prompt": "Create a 45-second cinematic vertical historical fantasy film, 9:16, inspired by the medieval Oghuz world of the Book of Dede Korkut. Four continuous cinematic shots with consistent character appearance. No dialogue, no lip movement, all mouths closed, no visible text or subtitles. Shot 1, 0–5 seconds: A dramatic aerial descent toward a solitary wooden bridge spanning a completely dry, cracked riverbed in the vast Anatolian steppe. Deli Dumrul stands at its entrance, holding out his palm for silver coins. Shot 2, 5–19 seconds: Track past travelers in woolen tunics and felt caps handing over small silver coins. Reveal a nearby encampment of round felt yurts where mourners gather silently around a covered young warrior. Dumrul turns toward them, his expression shifting from arrogance to anger. Shot 3, 19–37 seconds: Inside a richly woven Oghuz tent, a mysterious white-bearded elder representing Azrael appears in dim firelight. Dumrul, a powerful dark-haired warrior wearing a belted wool kaftan, leather boots and a curved sword at his waist, recoils in fear. The camera circles him as his elderly parents turn away and his wife in a long embroidered dress and woven head covering steps forward, gently taking his hands. Everyone remains silent with closed mouths. Shot 4, 37–45 seconds: The couple stands together beside the wooden bridge at sunrise. Golden light spreads across the immense grasslands as wind moves their garments and the camera slowly rises into an epic panoramic view. Photorealistic textures, restrained supernatural atmosphere, historically inspired Oghuz clothing and architecture, dramatic natural lighting, no modern objects, no graphic violence.",
- "title": "Azrail’e Meydan Okuyan Deli Dumrul ⚔️",
- "description": "Deli Dumrul ölümün kendisine meydan okudu. Onu kurtarmak için yalnızca eşi canından vazgeçmeye hazırdı. Sen olsan böyle bir fedakârlık yapar mıydın? 👇",
- "cover_text": "AZRAİL’E MEYDAN",
+ "p1": "Öldü sanılan bir yiğit, tam on altı yıl sonra sevdiği kızın düğününe yetişti. Dede Korkut destanına göre, Oğuzların yaşadığı eski çağlarda Bamsı Beyrek, Banu Çiçek ile evlenmeye hazırlanıyordu. Ancak düğün gecesi düşmanlar otağına baskın düzenledi. Beyrek'i alıp Bayburt Hisarı'na götürdüler.",
+ "p2": "Aradan on altı yıl geçti. Yalancı oğlu Yaltacuk, Beyrek'in kanlı gömleğini getirip onun öldüğüne herkesi inandırdı. Banu Çiçek ile evlenmek üzereydi. Beyrek ise hisar beyinin kızının yardımıyla kaçtı. Bir ozanın kopuzunu aldı ve ozan kılığında düğüne gitti.",
+ "p3": "Beyrek sonunda sevdiğine kavuştu. Peki, Banu Çiçek onu nasıl tanıdı?",
+ "video_prompt": "Create a 45-second cinematic vertical 9:16 historical epic inspired by the Book of Dede Korkut, with realistic medieval Oghuz Turkic material culture. Four continuous shots. Shot 1, 0–5 seconds: A weathered warrior disguised as a wandering bard grips a wooden kopuz at the entrance of a torchlit wedding pavilion, watching a distant bride beneath embroidered felt hangings. Extreme close-up of his intense eyes, dramatic firelight. Shot 2, 5–19 seconds: Flashback to an Oghuz wedding encampment on the Anatolian highlands. Mounted raiders carrying recurved bows and curved swords approach round felt tents at night. Young Bamsi Beyrek, wearing a belted wool tunic, leather boots and a fur-trimmed cap, is captured and led toward a towering rough-stone hilltop fortress. No graphic violence. Shot 3, 19–37 seconds: Sixteen years later, a visibly older, bearded Beyrek escapes from a narrow fortress window using a rope lowered by the fortress lord's daughter, who wears a long embroidered medieval gown and head covering. His mouth remains closed, his determined eyes fixed on the ground below. The wind moves his worn clothing. In the distance, a wedding encampment glows beneath the evening sky. Shot 4, 37–45 seconds: Beyrek stands inside the wedding pavilion in a humble bard's robe, holding a traditional wooden kopuz. Banu Chichek turns toward him, recognition slowly appearing in her eyes. The camera pulls back through drifting sparks into a sweeping view of the mountain valley. Authentic natural textures, restrained amber and blue lighting, cinematic realism. All characters remain completely silent with closed mouths throughout. No dialogue, no lip movement, no visible text, no modern objects.",
+ "title": "Öldü Sanıldı, On Altı Yıl Sonra Düğüne Geldi 🏹",
+ "description": "Bamsı Beyrek tam on altı yıl esir kaldı. Döndüğünde sevdiği kız başkasıyla evleniyordu. Sizce Banu Çiçek onu nasıl tanıdı? 👇",
+ "cover_text": "ÖLÜMÜNDEN DÖNDÜ",
  "hashtags": [
-  "delidumrul",
+  "bamsıbeyrek",
   "dedekorkut"
  ],
- "sources_note": "Dede Korkut Kitabı, Duha Koca Oğlu Deli Dumrul Boyu.",
+ "sources_note": "Dede Korkut Kitabı, Kam Büre Bey Oğlu Bamsı Beyrek Boyu.",
  "model": "chatgpt-plus",
- "date": "2026-12-21",
- "created": "2026-12-21 12:30",
- "description_full": "Deli Dumrul ölümün kendisine meydan okudu. Onu kurtarmak için yalnızca eşi canından vazgeçmeye hazırdı. Sen olsan böyle bir fedakârlık yapar mıydın? 👇\n\n🎬 Bu video yapay zekâ ile canlandırılmıştır.\n\n#tarih #delidumrul #dedekorkut #keşfet #tarihinkaranligi"
+ "date": "2026-12-22",
+ "created": "2026-12-22 10:23",
+ "description_full": "Bamsı Beyrek tam on altı yıl esir kaldı. Döndüğünde sevdiği kız başkasıyla evleniyordu. Sizce Banu Çiçek onu nasıl tanıdı? 👇\n\n🎬 Bu video yapay zekâ ile canlandırılmıştır.\n\n#tarih #bamsıbeyrek #dedekorkut #keşfet #tarihinkaranligi"
 }

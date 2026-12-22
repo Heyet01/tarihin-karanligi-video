@@ -97,6 +97,41 @@ def chunks(text, n=3):
     return [" ".join(w[i:i + n]) for i in range(0, len(w), n)] or [text]
 
 
+def retime_scenes(raw, scene_durs, voice_durs, workdir, lead=0.4, gap=0.35, tail=0.9):
+    """2026-12-22 (kullanici: 'goruntu onden gidiyor ses geriden geliyor'): her sahne, kendi anlatim
+    parcasi bitene kadar surer. Video sahnelere bolunur, her sahne kendi sesinin suresine gore
+    yavaslatilir/hizlandirilir (0.6-1.6 kat). Yeni video yolu ve her sesin baslangic saniyesi doner."""
+    vdur = probe_duration(raw)
+    tot = sum(scene_durs)
+    bounds = [0.0]
+    for d in scene_durs:
+        bounds.append(bounds[-1] + d * vdur / tot)
+    n, aud = len(scene_durs), has_audio(raw)
+    starts, fc, t = [], [], 0.0
+    for i, vd in enumerate(voice_durs):
+        pre = lead if i == 0 else 0.0
+        post = gap if i < n - 1 else tail
+        tgt = pre + vd + post
+        starts.append(t + pre)
+        t += tgt
+        a, b = bounds[i], bounds[i + 1]
+        f = min(max(tgt / max(b - a, 0.5), 0.6), 1.6)
+        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=(PTS-STARTPTS)*{f:.4f},fps=30,"
+                  f"tpad=stop_mode=clone:stop_duration=4,trim=0:{tgt:.3f},setpts=PTS-STARTPTS[v{i}]")
+        if aud:
+            fc.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aresample=48000,atempo={1 / f:.4f},"
+                      f"apad,atrim=0:{tgt:.3f},asetpts=PTS-STARTPTS[a{i}]")
+        log(f"sahne {i + 1}: goruntu {b - a:.2f} sn -> {tgt:.2f} sn (ses {vd:.2f} sn, kat {f:.2f})")
+    pairs = "".join(f"[v{i}][a{i}]" if aud else f"[v{i}]" for i in range(n))
+    fc.append(f"{pairs}concat=n={n}:v=1:a={1 if aud else 0}" + ("[vo][ao]" if aud else "[vo]"))
+    out = workdir / "sahneli.mp4"
+    maps = ["-map", "[vo]"] + (["-map", "[ao]", "-c:a", "aac", "-b:a", "192k"] if aud else [])
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-filter_complex", ";".join(fc), *maps,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", str(out)],
+                   check=True, timeout=900)
+    return out, starts
+
+
 def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusan=False):
     """Buzzy goruntusu + Turk seslendirme + altyazi + kapak yazisi -> out_path. Sure (sn) doner.
 
@@ -112,11 +147,17 @@ def build_with_voice(raw, audio_urls, captions, cover, workdir, out_path, konusa
         if d < 0.5:
             raise SystemExit(f"ses kaydi bos: {i + 1}")
         vids.append((wav, d))
+    scenes = [float(x) for x in os.environ.get("SAHNELER", "").replace(" ", "").split(",") if x]
+    if scenes and not konusan and len(scenes) == len(vids):
+        raw, starts = retime_scenes(raw, scenes, [d for _, d in vids], workdir)
+    else:
+        if scenes:
+            log("SAHNELER ses sayisiyla uyusmuyor, eski zamanlama kullaniliyor")
+        t, starts = (float(os.environ.get("KONUSAN_START", "0") or 0) if konusan else 0.4), []
+        for _, d in vids:
+            starts.append(t)
+            t += d + (0.0 if konusan else 0.35)
     vdur = probe_duration(raw)
-    t, starts = (float(os.environ.get("KONUSAN_START", "0") or 0) if konusan else 0.4), []
-    for _, d in vids:
-        starts.append(t)
-        t += d + (0.0 if konusan else 0.35)
     voice_end = starts[-1] + vids[-1][1]
     total = round(vdur if konusan else max(vdur, voice_end + 0.9), 2)
     log("video", vdur, "sn | ses bitis", round(voice_end, 2), "sn | toplam", total)

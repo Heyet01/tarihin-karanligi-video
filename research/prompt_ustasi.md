@@ -40,3 +40,6 @@ Anlatimla ayni olay (3), somutluk ve doku (2), donem dogrulugu (2), tek ve net k
 - 2026-12-22 | Goc kervaninda hayvan bacaklari bozuldu | Kervani uzak genis plandan, toz icinde goster
 - 2026-12-22 | Goge bakan kalabalikta yuzler kaydi | Tek yuzu one al, digerlerini arkadan ya da bulanik goster
 - 2026-12-22 | Cadirda arkadaki kisilerin elleri bozuldu | Ic mekanda en fazla 3-4 kisi, eller kaftan icinde ya da kavusturulmus
+- 2026-12-24 | Kadin taragi sandiga koyarken nesne tutusu yapay durdu | Esya tasiyan el hareketini orta-uzak plandan ya da sonucunu goster (kapanan kapak)
+- 2026-12-24 | Pencere disindaki yaratigin alt govde silueti tuhaflasti | Yaratigi bel ustu siluet ya da kar icinde bulanik goster, bacaklari kadraja alma
+- 2026-12-24 | Karda yakin plan yuz, nefes buhari ve kar dokusu en guclu cekim oldu | Doruk anini yakin plan yuz ve hava dokusuyla ver

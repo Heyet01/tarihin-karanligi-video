@@ -1,6 +1,6 @@
-tarih: 2026-12-22 11:43 (TR)
+tarih: 2026-12-24 10:35 (TR)
 kaynak: BUZZY (yapay zeka video, sahne gorseli/ses Buzzy'den)
-ses: Turk seslendirme 4 kayit
-run: 51013380393
-render: {"duration": 50.86, "images_ok": "buzzy"}
-baslik: Öldü Sanıldı, On Altı Yıl Sonra Düğüne Geldi 🏹
+ses: Turk seslendirme 6 kayit
+run: 51536784466
+render: {"duration": 60.8, "images_ok": "buzzy"}
+baslik: Karakoncolos'un Üç Sorusu: Cevapta Kara Olmalı ❄️

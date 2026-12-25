@@ -1,24 +1,24 @@
 # Merak Edilenler — Web Merak Edilenler Ajanı
-Hazırlanma: 2026-12-18 (geçen hafta dosyası yoktu)
+Hazırlanma: 2026-12-25 (geçen haftanın 8 sorusu tekrar edilmedi)
 
 ## En çok sorulan 8 soru
-1. Yeniçeri Ocağı neden kaldırıldı? — Webtekno, Yandex Soru-Cevap — 1826 Vaka-i Hayriye: isyanlar ve disiplin kaybı üzerine II. Mahmud ocağı bir günde dağıttı (iyi belgeli) — Sabah/Erhan Afyoncu, TDV İslâm Ansiklopedisi
-2. Osmanlı padişahları kardeşlerini neden öldürdü? — Ekşi Sözlük — taht kavgalarını önlemek; Fatih kanunnamesiyle kurala bağlandı, sonra kafes usulü geldi (iyi belgeli) — Ekşi Sözlük, Habertürk
-3. Selçuklu sultanları nasıl öldü? — CNN Türk, NTV (DNA analizi haberleri) — Tuğrul Bey burun kanaması, Alparslan bıçaklandı, Melikşah humma ya da zehir (kısmen tartışmalı) — YÖK Açık Bilim tezi, NTV
-4. Dede Korkut gerçekten yaşadı mı? — Yandex Soru-Cevap, akademik makaleler — çözülmemiş: yaygın görüş gerçek bir Oğuz ozanı, kesin kanıt yok — IASJ makalesi, Wikipedia
-5. Attila'nın mezarı nerede? — Ekşi Sözlük ("bilinen en şaşırtıcı tarihi bilgi") — çözülmemiş: Tisza nehrinin altına gömüldüğü rivayeti, bulunamadı — Ekşi Sözlük
-6. Antikythera mekanizmasını kim yaptı? — Reddit (BuzzFeed, Comic Sands derlemesi) — işlevi çözüldü (gök hesaplayıcı), yapanı ve benzerinin neden olmadığı çözülmedi — History.com, All That's Interesting
-7. Bağdat Pili gerçekten pil miydi? — Reddit, Straight Dope forumu — çözülmemiş; çoğu uzmana göre tomar saklama kabı — Straight Dope, Curiosmos
-8. Voynich elyazmasında ne yazıyor? — Reddit, History.com — çözülmemiş — History.com, New Yorker
+1. Fatih Sultan Mehmed neden hayatında hiç domates yemedi? — Ekşi Sözlük ("fatih sultan mehmet'in yiyemeden öldüğü şeyler"), Webtekno — domates, patates, biber Amerika kökenli; Avrupa'ya 16. yy'da geldi, Osmanlı'da yaygınlaşması 18-19. yy (iyi belgeli; "Fatih'i domatesle zehirlediler" iddiası yanlış) — Webtekno, TÜBİTAK Bilim Genç, Sabah
+2. Osman Bey'in gerçek adı Otman mıydı? — Onedio, Ekşi Sözlük — çözülmemiş: Otman/Ataman/Atman görüşleri var, kesin kanıt yok — Onedio
+3. Piri Reis Antarktika'yı keşfedilmeden mi çizdi? — NTV (Zincirleme Reaksiyon) — hayır sayılır: çoğu tarihçiye göre güney kıyı Güney Amerika'nın bükülmüş çizimi (havuzda Piri Reis haritası var) — NTV
+4. Gazneliler ve Selçuklular neden düşman oldu? — Yandex Soru-Cevap — toprak kavgası; 1040 Dandanakan'da Selçuklular Gazneli orduyu çölde yendi (iyi belgeli) — Yandex, TDV İslâm Ansiklopedisi
+5. Göktürkler Türk mü Moğol mu, Türk adı ilk ne zaman çıktı? — Yandex Soru-Cevap, Milli Gazete — Türk; Türk adı 6. yy'da Göktürk devlet adı olarak çıktı, Orhun Yazıtları 8. yy (iyi belgeli) — Milli Gazete, Belleten
+6. Cengiz Han'ın mezarı neden bulunamıyor? — CNN Türk, National Geographic — çözülmemiş: Burhan Haldun dağı yakınında sanılıyor, Moğollar aranmasını istemiyor — CNN Türk, National Geographic, Live Science
+7. Rum (Yunan) ateşinin formülü neden kayboldu? — History.co.uk, WorldHistory.org — çözülmemiş: Bizans'ın devlet sırrıydı, 1453'te artık kullanılmıyordu — WorldHistory.org, History.co.uk
+8. İskenderiye Kütüphanesi nasıl yok oldu? — Reddit ("hiç çözülmeyecek tarihi gizem" başlığı, Bored Panda derlemesi) — kısmen: tek büyük yangın değil, yüzyıllar süren gerileme; ayrıntılar tartışmalı — Bored Panda, History.com
 
 ## Videoya uygun 5 konu (hepsi havuzda YOK)
-Osmanlı | Yeniçeri Ocağı'nın 1826'da bir günde yok edilmesi (Vaka-i Hayriye)
-  Kanca: "Padişah deviren 500 yıllık Yeniçeri Ocağı neden tek günde yok edildi?"
-Selçuklu ve erken Türk | Tuğrul Bey'in burun kanamasıyla ölümü ve Selçuklu sultanlarının gizemli sonları
-  Kanca: "Koca Selçuklu'yu kuran sultan bir burun kanamasından mı öldü?"
-İlk Türk devletleri ve Orta Asya | Attila'nın kayıp mezarı ve nehir altına gömülme rivayeti (rivayet)
-  Kanca: "Attila'yı kim gömdü, mezarı neden 1500 yıldır bulunamıyor?" (havuzda sadece ölümü var)
-Türk mitolojisi ve destanları | Dede Korkut gerçekten yaşadı mı? (efsane)
-  Kanca: "300 yıl yaşadığı söylenen Dede Korkut gerçek bir insan mıydı?"
-Dünya gizemleri | Antikythera mekanizması: Batık gemiden çıkan 2000 yıllık bilgisayar
-  Kanca: "2000 yıl önce kim bilgisayar yaptı ve neden bir tane daha yok?"
+Osmanlı | Fatih Sultan Mehmed'in hayatında hiç domates, patates ve biber görmemesi
+  Kanca: "İstanbul'u fetheden padişah neden hayatında bir kez bile domates yemedi?"
+Selçuklu ve erken Türk | 1040 Dandanakan: Gazneli fil ordusunu çölde susuz bırakan Selçuklular
+  Kanca: "Filleri olan dev ordu, çölde birkaç bin göçebeye nasıl yenildi?"
+İlk Türk devletleri ve Orta Asya | Cengiz Han'ın kayıp mezarı ve yolda rastladığını öldüren cenaze alayı (rivayet)
+  Kanca: "Dünyanın yarısını fetheden adamın mezarı 800 yıldır neden bulunamıyor?" (havuzda yalnız Otrar olayı var)
+Türk mitolojisi ve destanları | Uygurların türeyiş efsanesi: kutsal ağaçtan doğan beş çocuk ve Buku Han (efsane)
+  Kanca: "Bir ağacın gövdesinden doğan çocuk nasıl kağan oldu?" (havuzdaki Göç Destanı'ndan farklı; kaynak: Ögel, Türk Mitolojisi I)
+Dünya gizemleri | Rum ateşi: Bizans'ın suda bile sönmeyen gizli silahı
+  Kanca: "Suyun üstünde bile sönmeyen ateşin formülü neden yok oldu?"

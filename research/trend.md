@@ -1,13 +1,13 @@
-# Trend avcısı — 2026-12-19
+# Trend avcısı — 2026-12-26
 
-Eklenen konu (1):
-- Dünya gizemleri | Sulawesi mağarasındaki 67.800 yıllık el izi: insanlığın bilinen en eski resmi
+Eklenen konular (2):
+- Türk mitolojisi ve destanları | Salur Kazan: 13. Dede Korkut boyunda yedi başlı ejderhayı öldürüşü (efsane)
+- Türk mitolojisi ve destanları | Kürşat ve 40 çeri: Çin imparatorunun sarayını basan Göktürkler (efsane)
 
 Neden güncel:
-- Aralık 2026 yıl sonu "2026'nın en büyük arkeolojik keşifleri" listelerinde (thearchaeologist.org, 14 Aralık) öne çıkıyor; History.com ve Archaeology Magazine de yıl sonu listelerini bu hafta yayımladı.
+- İlk Göktürk: Önsöz mini dizisi 30 Kasım 2026'da HBO Max'te başladı; Bumin, İstemi ve Kürşat ile 40 çerisi hikâyeleri işleniyor.
+- Türkistan/Günbed nüshasındaki 13. Dede Korkut boyu (yedi başlı ejderha) haber sitelerinde yeniden gündemde; Bursa nüshası UNESCO sürecinde.
 
-Elenenler: Luksor'daki Teti-Nefer mezarı (13 Aralık) — yine tek kaynak, doğrulanamadı.
-Sefertepe merdiveni ve Sivas Hitit tabletleri — az bilinen yer adı. Kekova — havuzda zaten var.
-Bu haftanın Türk tarihi yıldönümleri — uygun/siyasetsiz güçlü konu çıkmadı.
+Elenenler: Asena ve Bozkurt türeyişi — havuzda var. Yeşim Taşı Efsanesi filmi — vizyon tarihi belirsiz, belirli bir kahraman yok. Ayaz Ata — yılbaşına uygun ama güvenilir kaynak az.
 
-Kaynak türü: arkeoloji siteleri ve dergilerin yıl sonu listeleri, Türk haber siteleri.
+Kaynak türü: Türk haber siteleri (Hürriyet Daily News, Daily Sabah, gazetebirlik), DergiPark akademik makaleleri (Millî Folklor, Gazi Türkiyat).

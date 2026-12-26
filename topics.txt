@@ -151,3 +151,7 @@ Dünya gizemleri | 1590 Roanoke: 115 kişi kayboldu, geride direğe kazınmış 
 # Trend avcısı ekledi 2026-12-24
 Osmanlı | Merzifonlu Kara Mustafa Paşa: Viyana bozgunundan sonra 25 Aralık 1683'te Belgrad'da boğduruldu, kafatası olduğu söylenen kemik yüzyıllarca Viyana müzesinde sergilendi (rivayet)
 Osmanlı | 1473 Otlukbeli: Fatih'in topları ve tüfekleri karşısında Uzun Hasan'ın Akkoyunlu ordusunun dağılması
+
+# Trend avcısı ekledi 2026-12-26
+Türk mitolojisi ve destanları | Salur Kazan: 13. Dede Korkut boyunda yedi başlı ejderhayı öldürüşü (efsane)
+Türk mitolojisi ve destanları | Kürşat ve 40 çeri: Çin imparatorunun sarayını basan Göktürkler (efsane)
